@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one-column phone-first app shell — header / scrolling view / bottom tab bar. Quiz mode swaps the tab bar for an action bar. */
 :root{
@@ -441,7 +441,21 @@ svg text{font-family:var(--font-body)}
 <script>
 "use strict";
 /* ================= data ================= */
+const DATA_V = "6eb4b7378d";
 let CARDS = [], GROUPS = [];
+/* answer-side content (explanations, alts, detail, diagrams) lives in app/ans/NNN.json (64 shards) and is fetched
+   when a question appears, so data.js stays small; merged into the card objects once loaded */
+const ANS = {}, ANS_CB = {};
+window.__ANS = (n, d) => { const f = ANS_CB[n]; delete ANS_CB[n]; if (f) f(d); };
+function loadAns(c){
+  if (!c || c._full) return Promise.resolve();
+  const n = c.sh;
+  const p = ANS[n] || (ANS[n] = new Promise(res => { ANS_CB[n] = res; const sc = document.createElement("script"); sc.src = "ans/" + String(n).padStart(3, "0") + ".js?v=" + DATA_V; sc.async = true;
+    sc.onerror = () => { delete ANS[n]; res(null); }; document.head.appendChild(sc); }));
+  return p.then(sh => { const a = sh && sh[c.id]; if (!a || c._full) return; if (a.detail) c.detail = a.detail; if (a.diagram) c.diagram = a.diagram;
+    c.variants.forEach((v, i) => { if (a.ex && a.ex[i]) v.explain = a.ex[i]; if (a.al && a.al[i]) v.alts = a.al[i]; }); c._full = true; });
+}
+const loadAnsAll = cs => Promise.all(cs.map(loadAns));
 const AREA_SYM = {kou:"At", ket:"Bd", ryo:"mol", san:"pH", red:"e⁻", life:"Lab"};
 const AREAS = [
   {k:"kou", name:"物質の構成", ac:"var(--a-sei)", fields:["物質の分離・精製","元素・単体・同素体・成分元素の検出","物質の三態・熱運動","原子の構造・同位体","電子配置・周期表","イオン・イオン化エネルギー"]},
@@ -675,7 +689,8 @@ function studyPool(){
   return it;
 }
 function viewTerm(t){
-  const cs = CARDS.filter(c => c.term === t); const a = AREA_OF[cs[0].field] || AREAS[0];
+  const cs = CARDS.filter(c => c.term === t);
+  if (cs.some(c => !c._full)) loadAnsAll(cs).then(() => { if ($("#go") && $("#app .term")?.textContent === t) viewTerm(t); }); const a = AREA_OF[cs[0].field] || AREAS[0];
   const rel = GROUPS.filter(g => g.terms.some(x => x.term === t || x.term.includes(t)));
   $("#app").innerHTML = `
     <button class="linkbtn" id="back" style="align-self:flex-start">‹ 戻る</button>
@@ -738,6 +753,7 @@ function renderSheet(){
   let body = "", actions = "";
   if (id.startsWith("t:")) {
     const term = id.slice(2), cs = CARDS.filter(c => c.term === term), a = AREA_OF[cs[0].field] || AREAS[0];
+    if (cs.some(c => !c._full)) loadAnsAll(cs).then(() => { if (SHEET[SHEET.length - 1] === id) renderSheet(); });
     const rel = GROUPS.filter(g => g.terms.some(x => x.term === term));
     const n = cs.reduce((s,c) => s + c.variants.length, 0);
     body = `<div><div class="chips"><span class="chip ac" style="--ac:${a.ac}">${esc(cs[0].field)}</span><span class="chip">${n}問</span></div><div class="term">${esc(term)}</div></div>
@@ -1065,7 +1081,7 @@ function start(items, title, review){
   Q = { queue, pos: 0, results: [], title }; chrome("quiz"); renderQ();
 }
 function qtop(){ return `<div class="qtop"><button class="xbtn" id="quit" aria-label="終了">×</button><div class="pbar"><i style="width:${Q.pos/Q.queue.length*100}%"></i></div><span class="qcount">${Q.pos+1}/${Q.queue.length}</span></div>`; }
-function renderQ(){ window.scrollTo({top:0}); const x = Q.queue[Q.pos]; (x.kind === "tf" ? renderTF : renderCF)(x); $("#quit").onclick = finish; }
+function renderQ(){ window.scrollTo({top:0}); const x = Q.queue[Q.pos]; if (x.kind === "tf") loadAns(x.card); const nx = Q.queue[Q.pos + 1]; if (nx && nx.kind === "tf") setTimeout(() => loadAns(nx.card), 400); (x.kind === "tf" ? renderTF : renderCF)(x); $("#quit").onclick = finish; }
 function stmtHTML(v, o={}){ return v.segments.map((s,i)=>`<span class="s ${o.reveal && i===v.wrong?"wrong":""} ${o.picked===i?"picked":""}" data-i="${i}">${esc(s)}</span>`).join(""); }
 function renderTF(x){
   const c = x.card, v = x.v, a = AREA_OF[c.field] || AREAS[0];
@@ -1089,7 +1105,9 @@ function renderTF(x){
 }
 function hasFixQuiz(v){ return S_().high && v.wrong >= 0 && Array.isArray(v.alts) && v.alts.filter(a => a && a !== v.fix).length >= 3; }
 function judgeTF(sel){
-  const x = Q.queue[Q.pos], v = x.v, isWrong = v.wrong >= 0;
+  const x0 = Q.queue[Q.pos];
+  if (!x0.card._full) { const st = $("#stmt"); if (st) st.style.opacity = .6; return loadAns(x0.card).then(() => { if (Q && Q.queue[Q.pos] === x0) judgeTF(sel); }); }
+  const x = x0, v = x.v, isWrong = v.wrong >= 0;
   if (isWrong && sel === v.wrong && hasFixQuiz(v)) return fixStage(sel);
   const result = !isWrong ? (sel === -1 ? "ok" : "ng") : (sel === -1 ? "ng" : (sel === v.wrong ? "ok" : "part"));
   revealTF(sel, result, null);
@@ -1100,7 +1118,7 @@ const WHY = {};
 function whyShard(id){
   let h = 0; for (let i = 0; i < id.length; i++) h = (Math.imul(h, 31) + id.charCodeAt(i)) >>> 0;
   const n = h % 128;
-  return WHY[n] || (WHY[n] = fetch("why/" + String(n).padStart(3, "0") + ".json").then(r => r.ok ? r.json() : {}).catch(() => { delete WHY[n]; return {}; }));
+  return WHY[n] || (WHY[n] = fetch("why/" + String(n).padStart(3, "0") + ".json?v=" + DATA_V).then(r => r.ok ? r.json() : {}).catch(() => { delete WHY[n]; return {}; }));
 }
 function fillWhy(x, fq){
   const c = x.card, v = x.v, tok = x.key + ":" + Q.pos;
@@ -1131,7 +1149,7 @@ function fixStage(sel){
 function termCores(t){ const out = [t]; const m = t.match(/^(.+?)[（(](.+?)[）)]$/); if (m) out.push(m[1].trim(), m[2].trim()); return out.filter(x => x.length >= 2); }
 /* the card's term would hint at the answer: it is the correction (or a choice) but does not appear in the statement */
 /* decided per card, not per variant: if the heading changed only on × statements, the heading itself would give the answer away */
-function cardHidesTerm(c){ if (c._hide === undefined) c._hide = c.variants.some(v => termGivesAway(c, v)); return c._hide; }
+function cardHidesTerm(c){ if (c.hide !== undefined) return !!c.hide; if (c._hide === undefined) c._hide = c.variants.some(v => termGivesAway(c, v)); return c._hide; }
 function termGivesAway(c, v){
   if (v.wrong < 0) return false;
   const cs = termCores(c.term), stmt = v.segments.join("");
@@ -1451,7 +1469,7 @@ async function btStart(){
 function btLimit(x){ return x && x.kind === "cf" ? BT_LIMIT.cf : BT_LIMIT.tf; }
 // 出題
 function btShowQ(){
-  const R = BT.room, key = R.questions[R.q_index], x = btItem(key); BT.shown = R.q_index; BT.last = "q" + R.q_index; BT.cur = x; BT.myPick = null;
+  const R = BT.room, key = R.questions[R.q_index], x = btItem(key); if (x && x.kind === "tf") loadAns(x.card); BT.shown = R.q_index; BT.last = "q" + R.q_index; BT.cur = x; BT.myPick = null;
   chrome("quiz"); window.scrollTo({top:0});
   $("#app").innerHTML = `<div class="bt-top"><button class="xbtn" id="btQuit" aria-label="部屋を出る">×</button><span>部屋 ${esc(BT.code)}・第${R.q_index + 1}問 / ${R.questions.length}</span><span class="t" id="btTime"></span></div>
     <div class="bt-tbar"><i id="btTbar" style="width:100%"></i></div>
@@ -1536,6 +1554,7 @@ function btBoard(){
 // 答え合わせ
 function btReveal(){
   BT.last = "reveal" + BT.room.q_index; clearInterval(BT.tick);
+  if (BT.cur && BT.cur.kind === "tf" && !BT.cur.card._full) { const qi = BT.room.q_index; loadAns(BT.cur.card).then(() => { if (BT.room && BT.room.q_index === qi && BT.room.state === "reveal") btReveal(); }); return; }
   const x = BT.cur, qi = BT.room.q_index, w = btWinner(qi);
   const t = $("#btTime"); if (t) { t.textContent = "答え合わせ"; t.classList.remove("low"); }
   const bar = $("#btTbar"); if (bar) bar.style.width = "0%";
@@ -1666,7 +1685,7 @@ const DIAG = {
 
 
 /* ================= boot ================= */
-function loadData(){ return new Promise((res, rej) => { if (window.QUESTIONS) return res(); const sc = document.createElement("script"); sc.src = "data.js"; sc.async = true; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
+function loadData(){ return new Promise((res, rej) => { if (window.QUESTIONS) return res(); const sc = document.createElement("script"); sc.src = "data.js?v=" + DATA_V; sc.async = true; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); }
 function hideSplash(){ const sp = $("#splash"); if (!sp) return; sp.classList.add("out"); setTimeout(() => sp.remove(), 300); }
 (async function boot(){
   load(); applyTheme();
@@ -1677,6 +1696,7 @@ function hideSplash(){ const sp = $("#splash"); if (!sp) return; sp.classList.ad
   go("home");
   hideSplash();
   Sync.init();
+  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
   const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
   idle(() => { if (!LINK) buildLinks(); idle(() => { if (!SIDX) buildIndex(); }); });
 })();
