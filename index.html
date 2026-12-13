@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f5f7">
+<meta name="theme-color" content="#0c2a42">
 <title>化学基礎 正誤ドリル</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,29 +18,32 @@
 <style>
 /* Layout: one-column phone-first app shell — header / scrolling view / bottom tab bar. Quiz mode swaps the tab bar for an action bar. */
 :root{
-  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eef0f4; --ink:#14161b; --sub:#5d6471; --faint:#8a909b; --line:#e1e4ea;
-  --accent:#2a55c0; --accent-ink:#ffffff; --accent-soft:#e7edfb;
-  --ok:#13844a; --ok-soft:#e1f3e9; --ng:#c33529; --ng-soft:#fae7e5; --warn:#9c640a; --warn-soft:#fbefd9;
-  --a-sei:#2a55c0; --a-kei:#0d8466; --a-koku:#b2560b; --a-kyo:#8a3fae; --a-red:#b3261e; --a-life:#5b6b12;
-  --shadow:0 1px 2px rgba(20,22,27,.05),0 6px 20px rgba(20,22,27,.06);
+  --bg:#edf3f3; --surface:#ffffff; --surface2:#e2eced; --ink:#0f1c22; --sub:#4d6470; --faint:#83969e; --line:#d3e1e3;
+  --accent:#0a7c84; --accent-ink:#ffffff; --accent-soft:#d9f0ef;
+  --ok:#13844a; --ok-soft:#e1f3e9; --ng:#c8372d; --ng-soft:#fbe6e3; --warn:#b2600a; --warn-soft:#fdeedb;
+  --a-sei:#2f6fd6; --a-kei:#0b9a7f; --a-koku:#e0761a; --a-kyo:#7a4fd1; --a-red:#d2433a; --a-life:#5f8a1e;
+  --coral:#f06a4a; --navy:#0c2a42;
+  --shadow:0 1px 2px rgba(12,42,66,.05),0 6px 20px rgba(12,42,66,.07);
   --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
   --font-head:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
   --card:var(--surface); --chip:var(--surface2);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121418; --surface:#1b1e24; --surface2:#262a32; --ink:#eceef2; --sub:#a1a8b4; --faint:#7d8491; --line:#2e333c;
-    --accent:#7d9dff; --accent-ink:#0d1220; --accent-soft:#232d48;
-    --ok:#4cc583; --ok-soft:#173226; --ng:#ff7b6f; --ng-soft:#3b2220; --warn:#e3b24f; --warn-soft:#392f1c;
-    --a-sei:#7d9dff; --a-kei:#41c9a3; --a-koku:#f0a35c; --a-kyo:#c58ae6; --a-red:#ff8a80; --a-life:#b5c75a;
+    --bg:#0a1418; --surface:#101e24; --surface2:#172a31; --ink:#e4f0f1; --sub:#98b0b7; --faint:#6f878f; --line:#21363e;
+    --accent:#3fcfc6; --accent-ink:#04191b; --accent-soft:#12343a;
+    --ok:#4cc583; --ok-soft:#14302a; --ng:#ff7b6f; --ng-soft:#3a2220; --warn:#f0b056; --warn-soft:#37291a;
+    --a-sei:#77a6ff; --a-kei:#3fd3b2; --a-koku:#f5a55c; --a-kyo:#b392f5; --a-red:#ff8577; --a-life:#a8cf5a;
+    --coral:#ff8a6c; --navy:#071722;
     --shadow:none; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121418; --surface:#1b1e24; --surface2:#262a32; --ink:#eceef2; --sub:#a1a8b4; --faint:#7d8491; --line:#2e333c;
-  --accent:#7d9dff; --accent-ink:#0d1220; --accent-soft:#232d48;
-  --ok:#4cc583; --ok-soft:#173226; --ng:#ff7b6f; --ng-soft:#3b2220; --warn:#e3b24f; --warn-soft:#392f1c;
-  --a-sei:#7d9dff; --a-kei:#41c9a3; --a-koku:#f0a35c; --a-kyo:#c58ae6; --a-red:#ff8a80; --a-life:#b5c75a;
+  --bg:#0a1418; --surface:#101e24; --surface2:#172a31; --ink:#e4f0f1; --sub:#98b0b7; --faint:#6f878f; --line:#21363e;
+  --accent:#3fcfc6; --accent-ink:#04191b; --accent-soft:#12343a;
+  --ok:#4cc583; --ok-soft:#14302a; --ng:#ff7b6f; --ng-soft:#3a2220; --warn:#f0b056; --warn-soft:#37291a;
+  --a-sei:#77a6ff; --a-kei:#3fd3b2; --a-koku:#f5a55c; --a-kyo:#b392f5; --a-red:#ff8577; --a-life:#a8cf5a;
+  --coral:#ff8a6c; --navy:#071722;
   --shadow:none; color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -362,14 +364,62 @@ svg text{font-family:var(--font-body)}
 :root[data-high="1"] .hlcard .toggle{background:#eef0f4;border-color:#e1e4ea}
 :root[data-high="1"] .hlcard .toggle.on{background:#2a55c0;border-color:#2a55c0}
 .hlcard .toggle::after{background:#ffffff}
+
+/* ---- chemistry look ---- */
+.top{background:linear-gradient(180deg,var(--navy),color-mix(in srgb,var(--navy) 88%,var(--accent)));color:#eaf7f7;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:10px;margin-bottom:6px}
+.top .brand{display:flex;align-items:center;gap:9px;color:#f2fbfb}
+.top .brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.top .brand small{font-family:var(--font-body);font-weight:500;font-size:11px;color:#8fd9d3;letter-spacing:.12em;display:block;line-height:1}
+.top .sync{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#cfe9ea}
+.hero{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 70%,#1ee3c8) 0%,transparent 55%),linear-gradient(135deg,var(--navy) 0%,#0f4f63 55%,#0a7c84 100%);color:#f2fbfb;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-18px;bottom:-26px;width:190px;height:170px;opacity:.16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 170' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M60 20l30 17v35l-30 17-30-17V37z'/%3E%3Cpath d='M90 72l30-17 30 17v35l-30 17-30-17z'/%3E%3Cpath d='M66 32l22 13M66 77l22-13M38 44v20'/%3E%3Cpath d='M150 72l22-12M120 124v26'/%3E%3Ccircle cx='172' cy='58' r='5'/%3E%3C/svg%3E") no-repeat right bottom/contain}
+.hero > *{position:relative;z-index:1}
+.hero .btn.inv{background:#f2fbfb;color:var(--navy)}
+.tile{padding:14px 14px 12px}
+.tile::before{display:none}
+.tile .el{position:absolute;right:12px;top:12px;width:50px;height:54px;border-radius:9px;border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--surface));display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tile .el small{position:absolute;left:5px;top:4px;font-size:9.5px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+.tile .el b{font-family:var(--font-head);font-weight:900;font-size:19px;color:var(--ac);margin-top:6px;letter-spacing:-.02em}
+.tile .nm{padding-right:58px;min-height:2.6em;display:flex;align-items:center;line-height:1.3}
+.tile .meter i{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff))}
+.quick .ic.vs{background:linear-gradient(135deg,var(--coral),#ffb347);color:#fff;font-size:13px;letter-spacing:.02em}
+.tabbar button.on{color:var(--accent)}
+.tabbar button.on svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 45%,transparent))}
+.splash{background:radial-gradient(80% 60% at 50% 35%,#0f4f63,var(--navy));color:#eaf7f7}
+.splash .sicon{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.splash .msg{color:#9fd3d0}
+.splash .lbar{background:rgba(255,255,255,.12)}
+.splash .lbar i{background:#3fcfc6}
+/* ---- battle ---- */
+.bt-code{font-family:var(--font-head);font-weight:900;font-size:44px;letter-spacing:.18em;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
+.bt-pubs{display:flex;flex-direction:column;gap:8px}
+.bt-pub{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+.bt-pub .tx{flex:1;min-width:0}.bt-pub .tx b{display:block}.bt-pub .tx span{font-size:12px;color:var(--sub)}
+.bt-pub i{font-style:normal;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.bt-in{display:flex;gap:8px}.bt-in input{flex:1;min-width:0;font-size:22px;letter-spacing:.3em;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px}
+.bt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bt-board{display:flex;flex-direction:column;gap:4px}
+.bt-p{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:6px 10px;border-radius:10px;background:var(--surface2)}
+.bt-p.me{box-shadow:inset 0 0 0 2px var(--accent)}
+.bt-p .r{width:20px;font-weight:900;color:var(--sub);text-align:center}.bt-p .n{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-p .a{font-size:12px;color:var(--sub)}.bt-p .a.ok{color:var(--ok);font-weight:700}.bt-p .a.ng{color:var(--ng)}
+.bt-p b{min-width:34px;text-align:right;font-family:var(--font-head);font-size:16px;font-variant-numeric:tabular-nums}
+.bt-p.big{font-size:16px;padding:10px 12px}.bt-p.big b{font-size:20px}
+.bt-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+.bt-top .t{margin-left:auto;font-family:var(--font-head);font-weight:900;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bt-top .t.low{color:var(--ng)}
+.bt-tbar{height:5px;border-radius:3px;background:var(--surface2);overflow:hidden}.bt-tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),#ffb347);transition:width .25s linear}
+.bt-ready{text-align:center;padding:40px 0}.bt-ready b{display:block;font-family:var(--font-head);font-size:40px;font-weight:900;color:var(--accent)}
+.bt-win{font-family:var(--font-head);font-weight:900;font-size:18px;text-align:center;padding:4px 0}
+.bt-win.me{color:var(--coral)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}.splash .lbar i,.spin{animation-duration:3s}}
 </style>
 </head>
 <body>
-<div class="splash" id="splash" role="status" aria-live="polite"><svg class="sicon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">  <rect width="512" height="512" fill="#2a55c0"/>  <circle cx="168" cy="214" r="72" fill="none" stroke="#ffffff" stroke-width="34"/>  <g stroke="#ffffff" stroke-width="34" stroke-linecap="round">    <line x1="314" y1="150" x2="414" y2="278"/>    <line x1="414" y1="150" x2="314" y2="278"/>  </g>  <rect x="96" y="352" width="320" height="30" rx="15" fill="#ffc94d"/></svg><div class="nm">政経 正誤ドリル</div><div class="lbar"><i></i></div><div class="msg" id="splashMsg">問題データを読み込んでいます…</div></div>
+<div class="splash" id="splash" role="status" aria-live="polite"><img class="sicon" src="icons/icon-256.jpg" alt=""><div class="nm">化学基礎 正誤ドリル</div><div class="lbar"><i></i></div><div class="msg" id="splashMsg">問題データを読み込んでいます…</div></div>
 <div class="shell">
   <header class="top" id="top">
-    <div class="brand">化学基礎 正誤ドリル</div>
+    <div class="brand"><img src="icons/icon-256.jpg" alt=""><span><small>KAGAKU KISO</small>化学基礎 正誤ドリル</span></div>
     <span class="sync" id="sync" hidden><i></i><span id="syncText">未ログイン</span></span>
   </header>
   <main id="app"></main>
@@ -392,6 +442,7 @@ svg text{font-family:var(--font-body)}
 "use strict";
 /* ================= data ================= */
 let CARDS = [], GROUPS = [];
+const AREA_SYM = {kou:"At", ket:"Bd", ryo:"mol", san:"pH", red:"e⁻", life:"Lab"};
 const AREAS = [
   {k:"kou", name:"物質の構成", ac:"var(--a-sei)", fields:["物質の分離・精製","元素・単体・同素体・成分元素の検出","物質の三態・熱運動","原子の構造・同位体","電子配置・周期表","イオン・イオン化エネルギー"]},
   {k:"ket", name:"化学結合", ac:"var(--a-kei)", fields:["イオン結合・イオン結晶","共有結合・分子・極性","分子間力・共有結合結晶・高分子","金属結合・金属"]},
@@ -444,10 +495,6 @@ const KEY = "kakiso-drill-v1";
 let ST = { ver:2, rec:{}, pref:{fields:[], mode:"mix", n:20, area:"all"}, set:{}, streak:{last:"", days:0}, t:0 };
 function load(){
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) ST = merge(ST, s, true); } catch(e){}
-  try { // migrate v1
-    const old = JSON.parse(localStorage.getItem("seikei-drill-v1") || "null");
-    if (old && !ST.migrated) { Object.entries(old).forEach(([k,r]) => { const nk = "tf:"+k; if (!ST.rec[nk]) ST.rec[nk] = {n:r.n, ok:r.ok, last:r.last, t:r.t||Date.now(), box: r.last==="ok"?1:0, due:(r.t||Date.now())+DAY}; }); ST.migrated = true; }
-  } catch(e){}
 }
 function save(){ ST.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} Sync.schedule(); }
 function merge(a, b, takeB){
@@ -548,14 +595,14 @@ function pickRaw(items, n){
   if (S_().noRepeat) for (let i=1;i<arr.length;i++){ const same = (p,q) => p.kind==="tf" && q.kind==="tf" && p.card.id===q.card.id; if (same(arr[i],arr[i-1])) { const j = arr.findIndex((y,idx)=>idx>i && !same(y,arr[i])); if (j>0) [arr[i],arr[j]]=[arr[j],arr[i]]; } }
   return arr;
 }
-function setTab(t){ document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); }
+function setTab(t){ if (t === "battle") t = "home"; document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); }
 function chrome(mode){ // "tabs" | "quiz"
   $("#tabbar").hidden = mode !== "tabs"; $("#actbar").hidden = mode !== "quiz"; $("#top").hidden = mode === "quiz";
 }
 function act(html){ $("#actin").innerHTML = html; }
 document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => go(b.dataset.tab));
 let CUR_TAB = "home";
-function go(tab, arg){ closeSheet(); Q = null; CUR_TAB = tab; chrome("tabs"); setTab(tab); window.scrollTo({top:0}); ({home:viewHome, study:viewStudy, search:viewSearch, conf:viewConf, stats:viewStats, settings:(a => viewSettings(a === undefined ? "" : a))})[tab](arg); }
+function go(tab, arg){ closeSheet(); Q = null; if (tab !== "battle" && typeof btStop === "function") { btStop(); BT.code = null; } CUR_TAB = tab; chrome("tabs"); setTab(tab); window.scrollTo({top:0}); ({home:viewHome, study:viewStudy, search:viewSearch, conf:viewConf, stats:viewStats, battle:viewBattle, settings:(a => viewSettings(a === undefined ? "" : a))})[tab](arg); }
 
 /* ================= home ================= */
 function viewHome(){
@@ -563,7 +610,8 @@ function viewHome(){
   const hello = h < 5 ? "夜ふかしですね" : h < 11 ? "おはようございます" : h < 18 ? "こんにちは" : "こんばんは";
   const sd = streakDays();
   const tiles = AREAS.map(a => { const s = fieldStats(a.fields); const pct = s.total ? Math.round(s.done/s.total*100) : 0;
-    return `<button class="tile" style="--ac:${a.ac}" data-area="${a.k}"><span class="nm">${a.name}</span><span class="sub">${a.fields.join("・")}</span><span class="meter"><i style="width:${pct}%"></i></span><span class="nums"><span>${pct}% 学習</span><span>${s.done ? Math.round(s.ok/s.done*100)+"% 正答" : "未着手"}</span></span></button>`; }).join("");
+    const nc = CARDS.filter(c => a.fields.includes(c.field)).length;
+    return `<button class="tile" style="--ac:${a.ac}" data-area="${a.k}"><span class="el"><small>${nc}</small><b>${AREA_SYM[a.k]}</b></span><span class="nm">${a.name}</span><span class="sub">${a.fields.join("・")}</span><span class="meter"><i style="width:${pct}%"></i></span><span class="nums"><span>${pct}% 学習</span><span>${s.done ? Math.round(s.ok/s.done*100)+"% 正答" : "未着手"}</span></span></button>`; }).join("");
   $("#app").innerHTML = `
     <div class="sect-h"><h1 style="font-size:22px">${hello}</h1><small>${sd ? "連続 "+sd+"日" : "今日から始めましょう"}</small></div>
     <div class="hero">
@@ -574,11 +622,13 @@ function viewHome(){
       : `<p>間隔反復はオフになっています。「設定」タブでオンにできます。</p>`}
     </div>
     <div class="card"><button class="quick" id="goMix"><span class="ic">${S_().qn}</span><span class="tx"><b>おまかせ${S_().qn}問</b><span>全分野から、苦手と未学習を多めに</span></span><span class="go">›</span></button></div>
+    <div class="card"><button class="quick" id="goBattle"><span class="ic vs">VS</span><span class="tx"><b>対戦（早押し）</b><span>部屋を立てて、友だちと同じ問題を早押しで勝負</span></span><span class="go">›</span></button></div>
     <div class="card"><button class="quick" id="goConf"><span class="ic" style="background:var(--warn-soft);color:var(--warn)">4択</span><span class="tx"><b>まぎらわしい語句 4択</b><span>${GROUPS.length}グループ・${CF.length}問から${S_().qn}問</span></span><span class="go">›</span></button></div>
     <div class="sect"><div class="sect-h"><h2>分野から選ぶ</h2><small>${CARDS.length}カード・${TF.length}問</small></div><div class="tiles">${tiles}</div></div>`;
   if ($("#goReview")) $("#goReview").onclick = () => start(reviewBatch(due), "今日の復習", true);
   $("#goMix").onclick = () => start(pickMix(TF, S_().qn), "おまかせ");
   $("#goConf").onclick = () => start(pickMix(CF, S_().qn), "まぎらわしい語句");
+  $("#goBattle").onclick = () => go("battle");
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => { const a = AREAS.find(x => x.k === t.dataset.area); ST.pref.area = a.k; ST.pref.fields = a.fields.slice(); save(); go("study"); });
 }
 
@@ -664,7 +714,6 @@ function lk(text, self){
     const tgt = LINK.map.get(m); const id = tgt.type === "term" ? "t:" + tgt.term : tgt.type === "gloss" ? "g:" + tgt.term : "c:" + tgt.gid + ":" + tgt.term;
     if (skip.has(m) || skip.has(tgt.term) || used.has(id)) return m;
     const pv = t[idx - 1] || "", nx = t[idx + m.length] || "";
-    if ((m === "高裁" || m.startsWith("高等裁判")) && pv === "最") return m;   // 最高裁 is not 高裁
     if (/^[\u30a0-\u30ff・]+$/.test(m) && (/[\u30a0-\u30ff]/.test(pv) || /[\u30a0-\u30ff]/.test(nx))) return m;   // part of a longer katakana word
     if (/^[A-Za-z0-9]/.test(m) && /[A-Za-z0-9]/.test(pv) || /[A-Za-z0-9]$/.test(m) && /[A-Za-z0-9]/.test(nx)) return m;   // part of a longer latin word
     used.add(id);
@@ -770,7 +819,7 @@ function sitemHTML(h, q){ const e = h.e;
   return `<button class="sitem" data-g="${esc(g.id)}"><span class="hd"><span class="chip hot">まぎらわしい</span><span class="chip ac" style="--ac:${a.ac}">${esc(g.field)}</span></span><b>${hl(g.title, q)}</b><p>${g.terms.map(t => hl(t.term, q)).join("・")}</p></button>`; }
 function renderSearch(q){
   const box = $("#sres"); if (!box) return;
-  if (!q.trim()) { box.innerHTML = `<div class="empty">語句・略語・思想家名などで検索できます。<br>英字は大文字・小文字どちらでも探せます（例：apec）。</div>`; $("#sAll").hidden = true; return; }
+  if (!q.trim()) { box.innerHTML = `<div class="empty">物質名・化学式・用語で検索できます。<br>化学式は「H2O」のように普通の数字で入れても探せます（例：nh3、ダニエル電池、昇華）。</div>`; $("#sAll").hidden = true; return; }
   const hits = searchHits(q);
   const terms = hits.filter(h => h.e.type === "term").length, gl = hits.filter(h => h.e.type === "gloss").length, groups = hits.length - terms - gl;
   box.innerHTML = hits.length ? `<div class="muted">語句 ${terms}件・まぎらわしい ${groups}件・用語集 ${gl}件</div>` + hits.slice(0, 60).map(h => sitemHTML(h, q)).join("") + (hits.length > 60 ? `<div class="muted" style="text-align:center">上位60件を表示しています。語を足して絞り込んでください。</div>` : "")
@@ -784,7 +833,7 @@ function hitPool(hits){ const top = hits.filter(h => h.sc >= 55).slice(0, 15);
 function viewSearch(){
   $("#app").innerHTML = `
     <h1 style="font-size:22px">検索</h1>
-    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" placeholder="例：国政調査権、apec、ロールズ" value="${esc(SEARCH_Q)}" autocomplete="off" enterkeyhint="search"></div>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" placeholder="例：NH3、同素体、イオン化傾向" value="${esc(SEARCH_Q)}" autocomplete="off" enterkeyhint="search"></div>
     <button class="btn soft block" id="sAll" hidden></button>
     <div class="sres" id="sres"></div>`;
   const si = $("#sq");
@@ -810,7 +859,7 @@ function viewConf(){
     <h1 style="font-size:22px">まぎらわしい語句</h1>
     ${GROUPS.length ? `<div class="card"><button class="quick" id="cfGo"><span class="ic" style="background:var(--warn-soft);color:var(--warn)">4択</span><span class="tx"><b>4択に挑戦</b><span>説明文を読んで、まぎらわしい語句から選ぶ</span></span><span class="go">›</span></button></div>` : ""}
     <div class="seg" id="cfSeg">${[["all","すべて"]].concat(AREAS.map(a=>[a.name,a.name])).map(([k,l])=>`<button data-k="${k}" class="${CONF_AREA===k?"on":""}">${l}</button>`).join("")}</div>
-    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" type="search" placeholder="例：APEC、売りオペ、ロック" value="${esc(CONF_Q)}" autocomplete="off"></div>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cq" type="search" placeholder="例：同素体、酸化剤、水上置換" value="${esc(CONF_Q)}" autocomplete="off"></div>
     <div class="glist" id="glist">${confListHTML(list)}</div>`;
   if ($("#cfGo")) $("#cfGo").onclick = () => { const pool = CF.filter(x => CONF_AREA === "all" || x.g.area === CONF_AREA); start(pickMix(pool, S_().qn), "まぎらわしい語句"); };
   $("#cfSeg").onclick = e => { const k = e.target.closest("[data-k]")?.dataset.k; if (!k) return; CONF_AREA = k; viewConf(); };
@@ -879,7 +928,7 @@ function applyTheme(){ const S = S_(), t = S.theme, r = document.documentElement
   if (t === "light" || t === "dark") r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
   if (S.high) r.setAttribute("data-high", "1"); else r.removeAttribute("data-high");
   if (S.fontSize === "s" || S.fontSize === "l") r.setAttribute("data-fs", S.fontSize); else r.removeAttribute("data-fs");
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.high ? "#0c1120" : "#f4f5f7"; }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.high ? "#0c1120" : "#0c2a42"; }
 let SET_PAGE = "";
 const SET_ICON = {
   account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
@@ -898,7 +947,7 @@ function viewSettings(page){
   let html = "";
   if (!P) {
     const rows = [
-      ["account", "アカウント", !Sync.available ? "この表示環境では使えません" : user ? `${user.id} でログイン中` : "未ログイン（ID・パスワードで同期）"],
+      ["account", "アカウント", !Sync.available ? "この表示環境では使えません" : user ? `${user.id} でログイン中（同期オン）` : "未ログイン（ID・パスワードで端末間同期）"],
       ["q", "出題", `おまかせ${S.qn}問・${L("ratio", S.ratio)}・ハイレベル${S.high ? "オン" : "オフ"}`],
       ["ans", "解答・解説", `場所当て${S.locate ? "あり" : "なし"}・自動で次へ${S.autoNext ? "オン" : "オフ"}・図解${L("diagram", S.diagram)}`],
       ["srs", "復習", S.srs ? `${S.target === "wrong" ? "間違えた問題だけ" : "正解した問題も"}・1回${S.cap ? S.cap + "問" : "上限なし"}` : "オフ"],
@@ -914,7 +963,7 @@ function viewSettings(page){
           <button class="btn soft" id="syncNow" style="min-height:40px">今すぐ同期</button>
           <p class="muted" style="margin:0">学習記録と設定はクラウドに保存され、同じIDでログインした端末どうしで同期されます。</p>`
         : `<form id="authForm" class="sect" autocomplete="on">
-            <label class="search" style="padding:0 12px"><input id="aid" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ID（半角英数字・3〜20文字）" maxlength="20" required></label>
+            <label class="search" style="padding:0 12px"><input id="aid" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ID（半角英数字と _ -・3〜20文字）" maxlength="20" required></label>
             <label class="search" style="padding:0 12px"><input id="apw" name="password" type="password" autocomplete="current-password" placeholder="パスワード（6文字以上）" required></label>
             <div style="display:flex;gap:8px"><button type="submit" class="btn" id="doLogin" style="flex:1">ログイン</button><button type="button" class="btn ghost" id="doSignup" style="flex:1">新規登録</button></div>
           </form>
@@ -1180,63 +1229,362 @@ function finish(){
   document.querySelectorAll(".list [data-k]").forEach(b => b.onclick = () => start([BYKEY[b.dataset.k]], "見直し"));
 }
 
-/* ================= sync (Supabase + Google) ================= */
+/* ================= sync（地理アプリと同じ方式: Supabase Auth の ID/パスワード, kakiso_progress に1ユーザー1行, RLS で本人だけ） ================= */
+const SB_URL = "https://vjragitztbvjctakkojv.supabase.co";
+const SB_KEY = "sb_publishable_8uFxzZW5H216HNsNex7C4w_8JkK9j-0";   // 公開用キー（RLS で守られる）
+const ID_DOMAIN = "users.kakiso.app";
+async function sbAuth(path, body){
+  const r = await fetch(`${SB_URL}/auth/v1/${path}`, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.msg || j.error_description || j.message || j.error || `エラー ${r.status}`);
+  return j;
+}
+async function sbToken(){
+  const u = Sync.user; if (!u) return null;
+  if (Date.now() < u.exp - 60000) return u.at;
+  try { const j = await sbAuth("token?grant_type=refresh_token", { refresh_token: u.rt }); Sync.keep(j, u.id); return j.access_token; }
+  catch(e) { return null; }
+}
+async function sbRest(table, method, query, body, prefer){
+  const t = await sbToken(); if (!t) throw Object.assign(new Error("ログインが切れました。もう一度ログインしてください"), {auth:true});
+  const r = await fetch(`${SB_URL}/rest/v1/${table}${query || ""}`, { method, headers: { apikey: SB_KEY, Authorization: `Bearer ${t}`, "Content-Type": "application/json", Prefer: prefer || "return=representation" }, body: body && JSON.stringify(body) });
+  if (!r.ok) { const e = await r.json().catch(() => ({})); throw Object.assign(new Error(e.message || `通信エラー（${r.status}）`), {status: r.status}); }
+  return r.status === 204 ? null : r.json().catch(() => null);
+}
 const Sync = {
-  url: "https://umbhnuthgduedqwummes.supabase.co",
-  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVtYmhudXRoZ2R1ZWRxd3VtbWVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTk4NTgsImV4cCI6MjExMDg3NTg1OH0.ckAsP8gBg7xAqwBxGvpHj0d3yv91vQVNk7HW2ko9DoQ",
   user: null, available: false, lastSync: 0, error: "", timer: null, busy: false, AKEY: "kakiso-account",
-  async rpc(fn, args){
-    const r = await fetch(this.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: this.key, Authorization: "Bearer " + this.key, "Content-Type": "application/json" }, body: JSON.stringify(args) });
-    if (!r.ok) throw new Error("通信エラー（" + r.status + "）");
-    return r.json();
-  },
+  keep(j, id){ this.user = { id, uid: j.user ? j.user.id : (this.user && this.user.uid), at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 }; try { localStorage.setItem(this.AKEY, JSON.stringify(this.user)); } catch(e){} },
   init(){
-    if (window.SEIKEI_NO_SYNC || !window.KAKISO_SYNC || !/^https?:/.test(location.protocol)) { this.badge(); return; }
+    if (!/^https?:/.test(location.protocol)) { this.badge(); return; }
     this.available = true;
-    try { const a = JSON.parse(localStorage.getItem(this.AKEY) || "null"); if (a && a.id && a.token) this.user = a; } catch(e){}
+    try { const a = JSON.parse(localStorage.getItem(this.AKEY) || "null"); if (a && a.id && a.rt) this.user = a; } catch(e){}
     this.badge();
     if (this.user) this.pull();
   },
-  badge(){ const b = $("#sync"); if (!this.available) { b.hidden = true; return; } b.hidden = false; b.classList.toggle("on", !!this.user); $("#syncText").textContent = this.user ? this.user.id : "未ログイン"; b.onclick = () => go("settings", "account"); b.style.cursor = "pointer"; },
+  badge(){ const b = $("#sync"); if (!this.available) { b.hidden = true; return; } b.hidden = false; b.classList.toggle("on", !!this.user); $("#syncText").textContent = this.user ? this.user.id : "ログイン"; b.onclick = () => go("settings", "account"); b.style.cursor = "pointer"; },
   async auth(mode, id, pass){
-    this.error = "";
+    this.error = ""; id = String(id || "").trim().toLowerCase();
+    if (!/^[a-z0-9_-]{3,20}$/.test(id)) { this.error = "IDは半角英数字（と _ -）で3〜20文字にしてください"; return false; }
+    if (String(pass || "").length < 6) { this.error = "パスワードは6文字以上にしてください"; return false; }
     try {
-      const res = await this.rpc(mode === "signup" ? "seikei_signup" : "seikei_login", { p_id: id, p_pass: pass });
-      if (res.error) { this.error = res.error; return false; }
-      this.user = { id: res.id, token: res.token };
-      try { localStorage.setItem(this.AKEY, JSON.stringify(this.user)); } catch(e){}
-      this.badge();
-      await this.pull();
-      return true;
-    } catch(e) { this.error = "ログインできませんでした：" + e.message; return false; }
+      if (mode === "signup") {
+        const r = await fetch(`${SB_URL}/rest/v1/rpc/kakiso_create_account`, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_username: id, p_password: pass }) });
+        if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.message || `登録エラー ${r.status}`); }
+      }
+      const j = await sbAuth("token?grant_type=password", { email: `${id}@${ID_DOMAIN}`, password: pass });
+      this.keep(j, id); this.badge(); await this.pull(); return true;
+    } catch(e) {
+      const t = String(e.message);
+      this.error = /already|exists/i.test(t) ? "このIDはすでに使われています。別のIDにするか、ログインしてください" : /invalid/i.test(t) ? "IDかパスワードが違います" : "失敗しました：" + t;
+      return false;
+    }
   },
   async logout(){
-    if (this.user) { try { await this.push(); await this.rpc("seikei_logout", { p_id: this.user.id, p_token: this.user.token }); } catch(e){} }
+    if (this.user) { try { await this.push(); } catch(e){} }
     this.user = null; try { localStorage.removeItem(this.AKEY); } catch(e){}
     this.badge();
   },
+  lost(e){ if (e && e.auth) { this.error = e.message; this.user = null; try { localStorage.removeItem(this.AKEY); } catch(_){} this.badge(); } else this.error = "同期できませんでした：" + (e && e.message); },
   async pull(){
     if (!this.user) return;
     try {
-      const res = await this.rpc("seikei_pull", { p_id: this.user.id, p_token: this.user.token });
-      if (res && res.error === "auth") { this.error = "ログインの有効期限が切れました。もう一度ログインしてください。"; this.user = null; try { localStorage.removeItem(this.AKEY); } catch(e){} this.badge(); refresh(); return; }
-      const d = res && res.data;
+      const rows = await sbRest("kakiso_progress", "GET", `?select=data&user_id=eq.${this.user.uid}`);
+      const d = rows && rows[0] && rows[0].data;
       if (d && d.ver) { ST = merge(ST, d, (d.t||0) > (ST.t||0)); try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} }
       await this.push(); refresh();
-    } catch(e) { this.error = "同期できませんでした：" + e.message; }
+    } catch(e) { this.lost(e); }
   },
   schedule(){ if (!this.user) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 2500); },
   async push(){
     if (!this.user || this.busy) return; this.busy = true;
     try {
-      const res = await this.rpc("seikei_push", { p_id: this.user.id, p_token: this.user.token, p_data: ST });
-      if (res && res.error) this.error = "同期できませんでした"; else { this.error = ""; this.lastSync = Date.now(); }
-    } catch(e) { this.error = "同期できませんでした：" + e.message; }
+      await sbRest("kakiso_progress", "POST", "", { user_id: this.user.uid, data: ST, updated_at: new Date().toISOString() }, "resolution=merge-duplicates,return=minimal");
+      this.error = ""; this.lastSync = Date.now();
+    } catch(e) { this.lost(e); }
     this.busy = false;
   }
 };
 document.addEventListener("visibilitychange", () => { if (!Sync.user) return; if (document.visibilityState === "hidden") Sync.push(); else Sync.pull(); });
 function refresh(){ applyTheme(); if (Q) return; const t = document.querySelector(".tabbar button.on")?.dataset.tab || "home"; if (["home","stats"].includes(t)) go(t); else if (t === "settings") go(t, SET_PAGE); }
+
+/* ================= 対戦（早押し）: 地理アプリと同じ方式。部屋 kakiso_battle_rooms / 参加者 kakiso_battle_players を 0.8 秒ごとに読む。
+   全員に同じ問題。正しく答えた人のうち、いちばん速かった人がその問題の勝ち（1勝）。速さは各自の端末で「問題が出てから答えるまで」を測る（通信の速さに左右されない） */
+const BT = { myAns:{}, code:null, room:null, players:[], timer:0, listTimer:0, shown:-1, seenAt:0, answered:{}, last:"", newPub:true, myPick:null };
+const BT_LIMIT = { tf: 30, cf: 20 };
+const btName = () => (Sync.user && Sync.user.id) || "わたし";
+const btHost = () => BT.room && Sync.user && BT.room.host === Sync.user.uid;
+const btT = (...a) => sbRest(...a);
+function btItem(key){ return BYKEY[key]; }
+function btPick(S){
+  const areas = S.area === "all" ? AREAS : AREAS.filter(a => a.k === S.area);
+  const fields = new Set(areas.flatMap(a => a.fields));
+  let pool = [];
+  if (S.kind !== "cf") pool = pool.concat(TF.filter(x => fields.has(x.card.field) && (!S.freq || x.card.level === "S" || x.card.level === "A")));
+  if (S.kind !== "tf") pool = pool.concat(CF.filter(x => fields.has(x.g.field)));
+  // 同じカードから2問出さない
+  const seen = new Set(), out = [];
+  for (const x of shuffle(pool.slice())) { const id = x.kind === "tf" ? x.card.id : x.g.id + x.i; if (seen.has(id)) continue; seen.add(id); out.push(x.key); if (out.length >= S.n) break; }
+  return out;
+}
+function btKindName(k){ return {tf:"正誤（○×＋場所）", cf:"まぎらわしい4択", mix:"両方まぜる"}[k] || ""; }
+function btSettingsHTML(S, ed){
+  const b = (k, v, t) => `<button class="${S[k] === v ? "on" : ""}" ${ed ? "" : "disabled"} data-bk="${k}" data-bv='${JSON.stringify(v)}'>${t}</button>`;
+  return `<span class="eyebrow">分野</span><div class="seg">${b("area","all","すべて")}${AREAS.map(a => b("area", a.k, a.name)).join("")}</div>
+    <span class="eyebrow">問題</span><div class="seg">${b("kind","tf","正誤")}${b("kind","cf","4択")}${b("kind","mix","まぜる")}</div>
+    <span class="eyebrow">出題範囲</span><div class="seg">${b("freq",false,"すべての問題")}${b("freq",true,"頻出（S・A）だけ")}</div>
+    <span class="eyebrow">問題数</span><div class="seg">${[5,10,15,20].map(n => b("n", n, n + "問")).join("")}</div>
+    <span class="eyebrow">部屋の種類</span><div class="seg">${b("pub",true,"公開")}${b("pub",false,"番号を知っている人だけ")}</div>`;
+}
+function btStop(){ clearInterval(BT.timer); clearInterval(BT.listTimer); clearInterval(BT.tick); BT.timer = BT.listTimer = BT.tick = 0; }
+function viewBattle(){
+  btStop(); BT.code = null;
+  if (!Sync.available) { $("#app").innerHTML = `<h1 style="font-size:22px">対戦</h1><div class="card"><p class="muted" style="margin:0">この表示環境（ファイルを直接開いたとき）では対戦できません。Web版で開いてください。</p></div>`; return; }
+  if (!Sync.user) { $("#app").innerHTML = `<h1 style="font-size:22px">対戦（早押し）</h1><div class="card sect"><b>対戦にはログインが必要です</b><p class="muted" style="margin:0">IDとパスワードだけで登録できます。ログインすると学習記録も端末間で同期されます。</p><button class="btn" id="btLogin">ログイン・登録する</button></div>`; $("#btLogin").onclick = () => go("settings", "account"); return; }
+  $("#app").innerHTML = `<h1 style="font-size:22px">対戦（早押し）</h1>
+    <div class="card sect"><div class="sect-h"><h2>公開中の部屋</h2><small>自動で更新</small></div><div class="bt-pubs" id="btPubs"><div class="spin"></div></div></div>
+    <div class="card sect"><h2>部屋を立てる</h2><p class="muted" style="margin:0">分野・問題の種類・問題数は、部屋に入ってから決められます。</p>
+      <div class="seg" id="btNewPub"><button data-v="1" class="${BT.newPub?"on":""}">公開の部屋</button><button data-v="0" class="${!BT.newPub?"on":""}">番号を知っている人だけ</button></div>
+      <button class="btn" id="btCreate">部屋を立てる</button><div class="muted" id="btCMsg"></div>
+      <h2 style="margin-top:6px">番号で入る</h2><div class="bt-in"><input id="btCode" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"><button class="btn" id="btJoin">入る</button></div><div class="muted" id="btJMsg"></div></div>
+    <p class="muted" style="margin:0">ルール：全員に同じ問題が同時に出ます。正しく答えた人のうち、いちばん速かった人がその問題の勝ち。正誤の問題は「×」なら誤りの場所までタップして正解です。1問に答えられるのは1回だけ（お手つきに注意）。速さは各自の端末で測るので、通信の速さには左右されません。</p>`;
+  $("#btNewPub").onclick = e => { const v = e.target.closest("[data-v]"); if (!v) return; BT.newPub = v.dataset.v === "1"; viewBattle(); };
+  $("#btCreate").onclick = btCreate;
+  $("#btJoin").onclick = () => btJoin($("#btCode").value.trim());
+  btPubList(); BT.listTimer = setInterval(() => { if (CUR_TAB !== "battle" || BT.code) { clearInterval(BT.listTimer); return; } btPubList(); }, 3000);
+}
+async function btPubList(){
+  const el = $("#btPubs"); if (!el) return;
+  try {
+    const since = new Date(Date.now() - 30 * 60000).toISOString();
+    const rs = await btT("kakiso_battle_rooms", "GET", `?state=eq.lobby&settings->>pub=eq.true&created_at=gte.${since}&order=created_at.desc&limit=20&select=code,settings`);
+    if (!rs.length) { el.innerHTML = `<div class="muted">いま公開中の部屋はありません。部屋を立ててみよう</div>`; return; }
+    const ps = await btT("kakiso_battle_players", "GET", `?room=in.(${rs.map(r => r.code).join(",")})&select=room`);
+    const cnt = {}; (ps || []).forEach(p => cnt[p.room] = (cnt[p.room] || 0) + 1);
+    el.innerHTML = rs.map(r => { const S = r.settings || {}; return `<button class="bt-pub" data-code="${esc(r.code)}"><span class="tx"><b>${esc(S.hostName || "部屋")}の部屋</b><span>${esc(S.area === "all" ? "すべての分野" : (AREAS.find(a => a.k === S.area) || {}).name || "")}・${esc(btKindName(S.kind))}・${S.n}問</span></span><i>${cnt[r.code] || 0}人</i></button>`; }).join("");
+    el.querySelectorAll("[data-code]").forEach(b => b.onclick = () => btJoin(b.dataset.code));
+  } catch(e) { el.innerHTML = `<div class="muted">読み込めませんでした（${esc(e.message)}）</div>`; }
+}
+async function btCreate(){
+  const m = $("#btCMsg"); m.textContent = "部屋を作っています…";
+  const S = Object.assign({ area: "all", kind: "tf", n: 10, freq: false }, BT.set || {}, { pub: !!BT.newPub, hostName: btName() });
+  for (let k = 0; k < 6; k++) {
+    const code = String(1000 + Math.floor(Math.random() * 9000));
+    try {
+      await btT("kakiso_battle_rooms", "POST", "", { code, host: Sync.user.uid, settings: S, questions: btPick(S), state: "lobby", q_index: -1 }, "return=minimal");
+      await btT("kakiso_battle_players", "POST", "", { room: code, user_id: Sync.user.uid, name: btName() }, "resolution=merge-duplicates,return=minimal");
+      btEnter(code); return;
+    } catch(e) { if (e.status !== 409) { m.textContent = "作れませんでした：" + e.message; return; } }
+  }
+  m.textContent = "部屋番号が混み合っています。もう一度押してください";
+}
+async function btJoin(code){
+  const m = $("#btJMsg");
+  if (!/^\d{4}$/.test(code)) { if (m) m.textContent = "4桁の数字を入れてください"; return; }
+  try {
+    const rs = await btT("kakiso_battle_rooms", "GET", `?code=eq.${code}&select=state`);
+    if (!rs.length) { if (m) m.textContent = "その番号の部屋は見つかりません"; return; }
+    if (rs[0].state !== "lobby") { if (m) m.textContent = "その部屋はもう始まっています"; return; }
+    await btT("kakiso_battle_players", "POST", "", { room: code, user_id: Sync.user.uid, name: btName(), score: 0, answers: {} }, "resolution=merge-duplicates,return=minimal");
+    btEnter(code);
+  } catch(e) { if (m) m.textContent = "入れませんでした：" + e.message; }
+}
+function btEnter(code){
+  btStop(); BT.code = code; BT.shown = -1; BT.answered = {}; BT.myAns = {}; BT.last = "";
+  BT.timer = setInterval(btPoll, 800); btPoll();
+}
+async function btLeave(){
+  btStop();
+  try { if (btHost()) await btT("kakiso_battle_rooms", "DELETE", `?code=eq.${BT.code}`, null, "return=minimal"); else await btT("kakiso_battle_players", "DELETE", `?room=eq.${BT.code}&user_id=eq.${Sync.user.uid}`, null, "return=minimal"); } catch(e){}
+  BT.code = null; chrome("tabs"); go("battle");
+}
+let BT_BUSY = false;
+async function btPoll(){
+  if (!BT.code || CUR_TAB !== "battle") { btStop(); return; }
+  if (BT_BUSY) return; BT_BUSY = true;
+  try {
+    const [rs, ps] = await Promise.all([btT("kakiso_battle_rooms", "GET", `?code=eq.${BT.code}`), btT("kakiso_battle_players", "GET", `?room=eq.${BT.code}&order=joined_at`)]);
+    if (!rs.length) { btStop(); chrome("tabs"); $("#app").innerHTML = `<div class="card sect"><b>部屋がなくなりました</b><p class="muted" style="margin:0">部屋主が部屋を閉じました。</p><button class="btn" id="btBack">対戦の画面へ</button></div>`; $("#btBack").onclick = () => go("battle"); return; }
+    BT.room = rs[0]; BT.players = ps || [];
+  } catch(e) { return; } finally { BT_BUSY = false; }
+  const R = BT.room;
+  if (R.state === "lobby") return btLobby();
+  if (R.state === "done") return btDone();
+  if (BT.shown !== R.q_index) btShowQ();
+  if (R.state === "reveal" && BT.last !== "reveal" + R.q_index) btReveal();
+  btBoard();
+  if (btHost()) btHostTick();
+}
+function btPlayersHTML(){ return BT.players.map(p => `<span class="chip">${esc(p.name)}${p.user_id === BT.room.host ? "（部屋主）" : ""}</span>`).join("") || `<span class="muted">まだいません</span>`; }
+function btLobby(){
+  chrome("tabs");
+  const S = BT.room.settings || {}, key = "lobby" + JSON.stringify(S);
+  // 前の対戦の記録が残っていたら消す
+  const me = BT.players.find(p => p.user_id === Sync.user.uid);
+  if (me && Object.keys(me.answers || {}).length && !BT.resetting) { BT.resetting = true; btT("kakiso_battle_players", "PATCH", `?room=eq.${BT.code}&user_id=eq.${Sync.user.uid}`, { score: 0, answers: {} }, "return=minimal").catch(() => {}).finally(() => BT.resetting = false); BT.answered = {}; BT.myAns = {}; BT.shown = -1; }
+  if (BT.last === key && $("#btList")) { $("#btList").innerHTML = btPlayersHTML(); return; }
+  BT.last = key;
+  $("#app").innerHTML = `<h1 style="font-size:22px">${S.pub ? "公開の部屋" : "部屋"}</h1>
+    <div class="card sect" style="text-align:center"><span class="muted">${S.pub ? "「公開中の部屋」に出ています。番号でも入れます" : "この番号を知っている人だけが入れます"}</span><div class="bt-code">${esc(BT.code)}</div>
+      <span class="eyebrow">参加している人</span><div class="bt-chips" id="btList" style="justify-content:center">${btPlayersHTML()}</div></div>
+    <div class="card sect"><h2>何をする？</h2><p class="muted" style="margin:0">${btHost() ? "部屋主が決められます。変えるとすぐ全員に反映されます。" : "部屋主が決めます。"}</p><div class="sect" id="btSet">${btSettingsHTML(S, btHost())}</div></div>
+    ${btHost() ? `<button class="btn" id="btStart">スタート（${BT.room.questions.length}問）</button>` : `<p class="muted" style="text-align:center;margin:0">部屋主がスタートするのを待っています…</p>`}
+    <button class="btn ghost" id="btOut">部屋を出る</button>`;
+  $("#btOut").onclick = btLeave;
+  if (btHost()) {
+    $("#btStart").onclick = btStart;
+    $("#btSet").onclick = e => { const b = e.target.closest("[data-bk]"); if (!b) return; btSet({ [b.dataset.bk]: JSON.parse(b.dataset.bv) }); };
+  }
+}
+async function btSet(patch){
+  if (!btHost()) return;
+  const S = Object.assign({}, BT.room.settings, patch);
+  BT.set = { area: S.area, kind: S.kind, n: S.n, freq: S.freq };
+  const qs = btPick(S);
+  BT.room.settings = S; BT.room.questions = qs; BT.last = ""; btLobby();
+  try { await btT("kakiso_battle_rooms", "PATCH", `?code=eq.${BT.code}`, { settings: S, questions: qs }, "return=minimal"); } catch(e){}
+}
+async function btStart(){
+  if (!BT.room.questions.length) return;
+  await btT("kakiso_battle_rooms", "PATCH", `?code=eq.${BT.code}`, { state: "playing", q_index: 0, q_started_at: new Date().toISOString() }, "return=minimal").catch(() => {});
+  btPoll();
+}
+function btLimit(x){ return x && x.kind === "cf" ? BT_LIMIT.cf : BT_LIMIT.tf; }
+// 出題
+function btShowQ(){
+  const R = BT.room, key = R.questions[R.q_index], x = btItem(key); BT.shown = R.q_index; BT.last = "q" + R.q_index; BT.cur = x; BT.myPick = null;
+  chrome("quiz"); window.scrollTo({top:0});
+  $("#app").innerHTML = `<div class="bt-top"><button class="xbtn" id="btQuit" aria-label="部屋を出る">×</button><span>部屋 ${esc(BT.code)}・第${R.q_index + 1}問 / ${R.questions.length}</span><span class="t" id="btTime"></span></div>
+    <div class="bt-tbar"><i id="btTbar" style="width:100%"></i></div>
+    <div id="btQ"><div class="bt-ready"><span class="muted">第${R.q_index + 1}問</span><b>READY</b></div></div>
+    <div id="btRes" class="res"></div>
+    <div class="card sect"><span class="eyebrow">順位（最速正解の数）</span><div class="bt-board" id="btBoard"></div></div>`;
+  $("#btQuit").onclick = btLeave;
+  act(`<button class="btn ghost" disabled id="btAct">まもなく出題</button>`);
+  if (!x) { $("#btQ").innerHTML = `<div class="card muted">この問題はこの版のアプリにありません（アプリを更新してください）。</div>`; btSubmit(false); return; }
+  const qi = R.q_index;
+  setTimeout(() => { if (BT.shown !== qi || BT.room.state !== "playing") return; btRenderQ(x); BT.seenAt = performance.now(); btTimer(); }, 1200);
+}
+function btRenderQ(x){
+  if (x.kind === "tf") {
+    const c = x.card, v = x.v, a = AREA_OF[c.field] || AREAS[0];
+    $("#btQ").innerHTML = `<div class="card"><div class="chips"><span class="chip ac" style="--ac:${a.ac}">${esc(c.field)}</span></div>
+      ${cardHidesTerm(c) ? `<div class="vp" style="margin-top:6px">テーマ</div><div class="term">${esc(c.theme || c.field)}</div>` : `<div class="term">${esc(c.term)}</div>`}
+      <div class="stmt" id="btStmt">${stmtHTML(v)}</div></div>
+      <div id="btOx" class="ox"><button class="o" id="btO">○<small>正しい</small></button><button class="x" id="btX">×<small>誤り</small></button></div>`;
+    act(`<button class="btn ghost" disabled>早く正しく答えよう</button>`);
+    $("#btO").onclick = () => btAnswerTF(-1);
+    $("#btX").onclick = () => { $("#btStmt").classList.add("picking"); $("#btOx").className = ""; $("#btOx").innerHTML = `<div class="hint">間違っている部分をタップ<button id="btUndo">戻る</button></div>`;
+      $("#btUndo").onclick = () => { if (!BT.answered[BT.shown]) btRenderQ(x); };
+      $("#btStmt").onclick = e => { const s = e.target.closest(".s"); if (s) btAnswerTF(+s.dataset.i); }; };
+  } else {
+    const g = x.g, a = areaByName(g.area), ch = choicesFor(x); x._ch = ch;
+    $("#btQ").innerHTML = `<div class="card"><div class="chips"><span class="chip hot">まぎらわしい語句</span><span class="chip ac" style="--ac:${a.ac}">${esc(g.field)}</span></div>
+      <div class="vp" style="margin-top:6px">${esc(g.title)}</div><div class="prompt">${esc(x.q.prompt)}</div></div>
+      <div class="opts" id="btOpts">${ch.map((n, i) => `<button class="opt" data-i="${i}">${esc(n)}</button>`).join("")}</div>`;
+    act(`<button class="btn ghost" disabled>早く正しく答えよう</button>`);
+    $("#btOpts").onclick = e => { const b = e.target.closest(".opt"); if (!b || BT.answered[BT.shown]) return; BT.myPick = +b.dataset.i; b.classList.add("picked"); btSubmit(ch[+b.dataset.i] === x.q.answer); };
+  }
+}
+function btAnswerTF(sel){
+  if (BT.answered[BT.shown]) return;
+  const v = BT.cur.v; BT.myPick = sel;
+  const ok = v.wrong >= 0 ? sel === v.wrong : sel === -1;
+  const st = $("#btStmt"); if (st) { st.classList.remove("picking"); st.onclick = null; st.innerHTML = stmtHTML(v, {picked: sel >= 0 ? sel : undefined}); }
+  const ox = $("#btOx"); if (ox) ox.innerHTML = `<div class="hint">${sel === -1 ? "○" : "×（ここが誤り）"} で答えました</div>`;
+  btSubmit(ok);
+}
+async function btSubmit(ok){
+  const qi = BT.shown; if (BT.answered[qi]) return; BT.answered[qi] = true;
+  const ms = Math.max(0, Math.round(performance.now() - BT.seenAt));
+  act(`<button class="btn ghost" disabled>${(ms/1000).toFixed(2)}秒で回答。ほかの人を待っています…</button>`);
+  const me = BT.players.find(p => p.user_id === Sync.user.uid) || { answers: {} };
+  BT.myAns[qi] = { ok, ms };
+  const answers = Object.assign({}, me.answers || {}, BT.myAns);
+  me.answers = answers;
+  try { await btT("kakiso_battle_players", "PATCH", `?room=eq.${BT.code}&user_id=eq.${Sync.user.uid}`, { answers }, "return=minimal"); } catch(e){}
+  // ふだんの学習記録にも残す
+  try { if (BT.cur) record(BT.cur.key, ok ? "ok" : "ng"); } catch(e){}
+  btBoard();
+}
+function btTimer(){
+  clearInterval(BT.tick);
+  const qi = BT.shown, lim = btLimit(BT.cur);
+  BT.tick = setInterval(() => {
+    if (BT.shown !== qi || !BT.room || BT.room.state !== "playing") { clearInterval(BT.tick); return; }
+    const left = Math.max(0, lim - (performance.now() - BT.seenAt) / 1000);
+    const t = $("#btTime"), bar = $("#btTbar");
+    if (t) { t.textContent = left.toFixed(1) + "秒"; t.classList.toggle("low", left < 5); }
+    if (bar) bar.style.width = (left / lim * 100) + "%";
+    if (left <= 0 && !BT.answered[qi]) { btSubmit(false); const ox = $("#btOx"); if (ox) ox.innerHTML = `<div class="hint">時間切れ</div>`; }
+  }, 100);
+}
+// 各問の勝者: 正解者のうち ms が最小
+function btWinner(qi){
+  let w = null;
+  BT.players.forEach(p => { const a = (p.answers || {})[qi]; if (a && a.ok && (!w || a.ms < w.ms)) w = { p, ms: a.ms }; });
+  return w;
+}
+function btWins(p){ const n = BT.room ? BT.room.questions.length : 0; let w = 0, t = 0; for (let i = 0; i < n; i++) { const x = btWinner(i); if (x && x.p.user_id === p.user_id) { w++; } const a = (p.answers || {})[i]; if (a && a.ok) t += a.ms; } return { w, t, ok: Object.values(p.answers || {}).filter(a => a.ok).length }; }
+function btRank(){ return BT.players.map(p => Object.assign({ p }, btWins(p))).sort((a, b) => b.w - a.w || b.ok - a.ok || a.t - b.t); }
+function btBoard(){
+  const el = $("#btBoard"); if (!el || !BT.room) return;
+  const qi = BT.room.q_index, rev = BT.room.state === "reveal";
+  el.innerHTML = btRank().map((r, i) => { const a = (r.p.answers || {})[qi];
+    const st = !a ? `<span class="a">考え中…</span>` : rev ? `<span class="a ${a.ok ? "ok" : "ng"}">${a.ok ? "正解 " + (a.ms/1000).toFixed(2) + "秒" : "不正解"}</span>` : `<span class="a">回答済み</span>`;
+    return `<div class="bt-p ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i + 1}</span><span class="n">${esc(r.p.name)}</span>${st}<b>${r.w}</b></div>`; }).join("");
+}
+// 答え合わせ
+function btReveal(){
+  BT.last = "reveal" + BT.room.q_index; clearInterval(BT.tick);
+  const x = BT.cur, qi = BT.room.q_index, w = btWinner(qi);
+  const t = $("#btTime"); if (t) { t.textContent = "答え合わせ"; t.classList.remove("low"); }
+  const bar = $("#btTbar"); if (bar) bar.style.width = "0%";
+  if (!BT.answered[qi]) { BT.answered[qi] = true; }
+  let body = "";
+  if (x && x.kind === "tf") {
+    const v = x.v, c = x.card, st = $("#btStmt");
+    if (st) { st.classList.remove("picking"); st.onclick = null; st.innerHTML = stmtHTML(v, {reveal: true, picked: BT.myPick >= 0 ? BT.myPick : undefined}); }
+    const ox = $("#btOx"); if (ox) ox.remove();
+    body = `${v.wrong >= 0 ? `<div class="fix">この文は誤り（×）。下線部 → 正しくは <b>${esc(v.fix)}</b></div>` : `<div class="fix">この文は正しい（○）</div>`}${v.explain ? `<div class="explain">${esc(v.explain)}</div>` : ""}`;
+  } else if (x) {
+    const box = $("#btOpts"); if (box) box.querySelectorAll(".opt").forEach((b, j) => { b.classList.add("done"); if (x._ch[j] === x.q.answer) b.classList.add("right"); else if (j === BT.myPick) b.classList.add("bad"); });
+    body = `<div class="fix">答え：<b>${esc(x.q.answer)}</b></div>${x.g.point ? `<div class="explain">${esc(x.g.point)}</div>` : ""}`;
+  }
+  const mine = w && w.p.user_id === Sync.user.uid;
+  $("#btRes").innerHTML = `<div class="bt-win ${mine ? "me" : ""}">${w ? (mine ? "あなたが最速正解！" : `${esc(w.p.name)} が最速正解`) + `（${(w.ms/1000).toFixed(2)}秒）` : "だれも正解できませんでした"}</div>${body}`;
+  act(`<button class="btn ghost" disabled>まもなく次の問題…</button>`);
+}
+// 部屋主: 全員が答えたか時間切れ → 答え合わせ（5秒）→ 次の問題／終了
+let BT_TICKING = false;
+async function btHostTick(){
+  if (BT_TICKING) return; BT_TICKING = true;
+  try {
+    const R = BT.room, qi = R.q_index, x = btItem(R.questions[qi]), lim = btLimit(x);
+    const el = (Date.now() - new Date(R.q_started_at).getTime()) / 1000;
+    const all = BT.players.every(p => (p.answers || {})[qi]);
+    if (R.state === "playing" && (all || el > lim + 3)) await btT("kakiso_battle_rooms", "PATCH", `?code=eq.${BT.code}`, { state: "reveal", q_started_at: new Date().toISOString() }, "return=minimal");
+    else if (R.state === "reveal" && el > 5) {
+      const last = qi >= R.questions.length - 1;
+      await btT("kakiso_battle_rooms", "PATCH", `?code=eq.${BT.code}`, last ? { state: "done" } : { state: "playing", q_index: qi + 1, q_started_at: new Date().toISOString() }, "return=minimal");
+    }
+  } catch(e){} finally { BT_TICKING = false; }
+}
+function btDone(){
+  if (BT.last === "done") return; BT.last = "done"; clearInterval(BT.tick); chrome("tabs");
+  const rk = btRank();
+  const n = BT.room.questions.length;
+  $("#app").innerHTML = `<h1 style="font-size:22px">結果</h1>
+    <div class="card sect">${rk.map((r, i) => `<div class="bt-p big ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i === 0 && r.w ? "🏆" : i + 1}</span><span class="n">${esc(r.p.name)}</span><span class="a">${r.ok}/${n}問正解</span><b>${r.w}勝</b></div>`).join("")}
+      <p class="muted" style="margin:0">「勝」は最速で正解した問題の数。同じ数なら正解数、それも同じなら正解までの合計時間が短い方が上です。</p></div>
+    ${btHost() ? `<button class="btn" id="btAgain">同じメンバーでもう一回</button>` : `<p class="muted" style="text-align:center;margin:0">部屋主が「もう一回」を押すと、待合室に戻ります</p>`}
+    <button class="btn ghost" id="btOut">部屋を出る</button>`;
+  $("#btOut").onclick = btLeave;
+  if (btHost()) $("#btAgain").onclick = async () => {
+    const S = BT.room.settings;
+    await btT("kakiso_battle_rooms", "PATCH", `?code=eq.${BT.code}`, { state: "lobby", q_index: -1, questions: btPick(S) }, "return=minimal").catch(() => {});
+    BT.answered = {}; BT.shown = -1; btPoll();
+  };
+}
 
 /* ================= diagrams ================= */
 function renderDiagrams(d, self){
