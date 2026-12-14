@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Shippori+Mincho+B1:wght@600;800&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one-column phone-first app shell — header / scrolling view / bottom tab bar. Quiz mode swaps the tab bar for an action bar. */
 :root{
@@ -307,13 +307,14 @@ svg text{font-family:var(--font-body)}
 .empty{text-align:center;color:var(--sub);padding:24px 8px;font-size:14px}
 /* ===== High-level mode: midnight navy + gold, serif display. Overrides both light and dark. ===== */
 :root[data-high="1"]{
-  --bg:#0c1120; --surface:#131a2c; --surface2:#1b2339; --ink:#f2ede1; --sub:#b9b09b; --faint:#867f6e; --line:#2a3350;
-  --accent:#d6b46e; --accent-ink:#1b1408; --accent-soft:rgba(214,180,110,.13);
-  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.12); --ng:#ef8e82; --ng-soft:rgba(239,142,130,.12); --warn:#e4bf6a; --warn-soft:rgba(228,191,106,.13);
-  --a-sei:#9fb5ff; --a-kei:#6fd3b4; --a-koku:#f0b27a; --a-kyo:#d4a6f0;
-  --gold:#d6b46e; --gold-hi:#f1d99d; --gold-lo:#a9843f; --hair:rgba(214,180,110,.28);
-  --copper:#d6b46e; --copper-hi:#f1d99d; --copper-lo:#a9843f;
-  --font-head:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;
+  --bg:#07080b; --surface:#0f1115; --surface2:#171a20; --ink:#f3ecdc; --sub:#b8ad95; --faint:#7d7462; --line:#2a2720;
+  --accent:#d9b56a; --accent-ink:#1a1206; --accent-soft:rgba(217,181,106,.10);
+  --ok:#8fd3a6; --ok-soft:rgba(143,211,166,.10); --ng:#f09486; --ng-soft:rgba(240,148,134,.10); --warn:#e8c06a; --warn-soft:rgba(232,192,106,.10);
+  --a-sei:#a9bdf2; --a-kei:#8fd8bf; --a-koku:#f0bf86; --a-kyo:#cdb0ee; --a-red:#f0a39a; --a-life:#c5d98f;
+  --gold:#d9b56a; --gold-hi:#f6e2a8; --gold-lo:#9c7633; --hair:rgba(217,181,106,.30);
+  --copper:#d9b56a; --copper-hi:#f6e2a8; --copper-lo:#9c7633; --navy:#07080b; --coral:#e8a86e;
+  --foil:linear-gradient(135deg,#9c7633 0%,#f6e2a8 28%,#c99a4b 50%,#fff1c4 70%,#a77d36 100%);
+  --font-head:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;
   --shadow:none;
   color-scheme:dark;
 }
@@ -322,8 +323,8 @@ svg text{font-family:var(--font-body)}
 :root[data-high="1"] .top{background:var(--bg)}
 :root[data-high="1"] .top .brand{letter-spacing:.06em}
 :root[data-high="1"] .top .brand{line-height:1.25;white-space:nowrap;min-width:0}
-:root[data-high="1"] .top .brand::before{content:"HIGH LEVEL";display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--gold);margin-bottom:3px}
-:root[data-high="1"] .top .brand::after{content:"";display:block;width:28px;height:1px;margin-top:5px;background:linear-gradient(90deg,var(--gold),transparent)}
+:root[data-high="1"] .top .brand::before{content:none;display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--gold);margin-bottom:3px}
+:root[data-high="1"] .top .brand::after{content:none;display:block;width:28px;height:1px;margin-top:5px;background:linear-gradient(90deg,var(--gold),transparent)}
 :root[data-high="1"] h1,:root[data-high="1"] .term,:root[data-high="1"] .tile .nm,:root[data-high="1"] .hero .big,:root[data-high="1"] .stats3 b{font-family:var(--font-head);font-weight:800;letter-spacing:.03em}
 :root[data-high="1"] .card,:root[data-high="1"] .tile,:root[data-high="1"] .gitem,:root[data-high="1"] .sitem,:root[data-high="1"] .diagram{border-color:var(--hair);background:var(--surface);box-shadow:none}
 :root[data-high="1"] .hero{background:linear-gradient(135deg,#1d2744 0%,#121a2e 55%,#0e1424 100%);color:var(--ink);border:1px solid var(--hair);position:relative;overflow:hidden}
@@ -421,6 +422,79 @@ h1,h2,h3,.term,.tile .nm,.hero .big,.stats3 b{font-weight:700;letter-spacing:.03
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.hot{color:var(--copper-hi)}}
 :root[data-theme="dark"] .chip.hot{color:var(--copper-hi)}
 :root[data-high="1"] .chip.hot{background:var(--warn-soft);color:var(--warn)}
+/* ===== High-level mode, full treatment: "noir laboratory" — lacquer black, gold foil, gold hexagon lattice, Mincho display ===== */
+:root[data-high="1"] body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97' fill='none' stroke='%23d9b56a' stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M28 1l27 15.5v31L28 63 1 47.5v-31z'/%3E%3Cpath d='M28 63v34M1 16.5L-26 1M55 16.5L82 1'/%3E%3C/svg%3E") repeat fixed;background-size:56px 97px;background-blend-mode:normal}
+:root[data-high="1"] .shell{background:radial-gradient(700px 300px at 50% -120px,rgba(217,181,106,.14),transparent 70%) no-repeat}
+:root[data-high="1"] .top{background:linear-gradient(180deg,#000,#0b0c10);border-bottom:0;box-shadow:none;position:sticky}
+:root[data-high="1"] .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#9c7633 15%,#f6e2a8 50%,#9c7633 85%,transparent)}
+:root[data-high="1"] .top .brand{font-family:var(--font-head);font-weight:800;letter-spacing:.08em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-high="1"] .top .brand img{box-shadow:0 0 0 1px #d9b56a,0 0 0 3px #07080b,0 0 0 4px rgba(217,181,106,.45)}
+:root[data-high="1"] .top .brand small{color:var(--gold);-webkit-text-fill-color:var(--gold);font-family:var(--font-body);letter-spacing:.3em}
+:root[data-high="1"] .top .brand small::before{content:"HIGH LEVEL · "}
+:root[data-high="1"] .top .sync{background:transparent;border-color:var(--hair);color:var(--gold-hi)}
+:root[data-high="1"] h1,:root[data-high="1"] h2,:root[data-high="1"] .term,:root[data-high="1"] .tile .nm,:root[data-high="1"] .hero .big,:root[data-high="1"] .stats3 b,:root[data-high="1"] .quick .tx b{font-family:var(--font-head);font-weight:800;letter-spacing:.05em}
+:root[data-high="1"] .sect-h h2{color:var(--gold-hi)}
+:root[data-high="1"] .sect-h h2::before{content:"";width:11px;height:12px;background:var(--foil);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+:root[data-high="1"] .sect-h h2::after{content:"";width:40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+:root[data-high="1"] .card,:root[data-high="1"] .tile,:root[data-high="1"] .gitem,:root[data-high="1"] .sitem,:root[data-high="1"] .diagram,:root[data-high="1"] .detail{background:linear-gradient(180deg,#13151a,#0c0d11);border:1px solid var(--hair);box-shadow:0 1px 0 rgba(246,226,168,.07) inset,0 18px 40px -22px #000}
+:root[data-high="1"] .card,:root[data-high="1"] .tile{position:relative}
+:root[data-high="1"] .card::after,:root[data-high="1"] .tile::after{content:"";position:absolute;inset:4px;border-radius:14px;pointer-events:none;background:
+  linear-gradient(var(--gold),var(--gold)) left top/12px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1px 12px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) right top/12px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1px 12px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) left bottom/12px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1px 12px no-repeat,
+  linear-gradient(var(--gold),var(--gold)) right bottom/12px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1px 12px no-repeat;opacity:.75}
+:root[data-high="1"] .hero{background:radial-gradient(80% 120% at 100% 0%,rgba(217,181,106,.20),transparent 60%),linear-gradient(160deg,#16130c,#0b0b0d 60%,#050506);border:1px solid rgba(217,181,106,.55);box-shadow:0 0 0 4px #07080b,0 0 0 5px rgba(217,181,106,.28),0 24px 50px -24px rgba(217,181,106,.35);color:var(--ink)}
+:root[data-high="1"] .hero::before{inset:7px;border-color:rgba(217,181,106,.22);border-radius:15px}
+:root[data-high="1"] .hero::after{content:"";right:-24px;top:auto;bottom:-30px;width:230px;height:210px;border:0;border-radius:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' fill='none' stroke='%23e7c983' stroke-width='1.3'%3E%3Cpath d='M110 40l40 23v46l-40 23-40-23V63z'/%3E%3Cpath d='M110 52l30 17M140 102l-30 17M80 70v34' opacity='.7'/%3E%3Cpath d='M150 63l34-20M184 43l30 17M110 132v38M110 170l-30 17M70 63L40 45'/%3E%3Ccircle cx='184' cy='43' r='5'/%3E%3Ccircle cx='214' cy='60' r='3' fill='%23e7c983'/%3E%3Ccircle cx='80' cy='187' r='5'/%3E%3Ccircle cx='40' cy='45' r='3' fill='%23e7c983'/%3E%3Ccircle cx='110' cy='40' r='2.5' fill='%23e7c983'/%3E%3Ccircle cx='150' cy='109' r='2.5' fill='%23e7c983'/%3E%3Ccircle cx='70' cy='109' r='2.5' fill='%23e7c983'/%3E%3C/svg%3E") no-repeat right bottom/contain}
+:root[data-high="1"] .hero .eyebrow{color:var(--gold);letter-spacing:.32em}
+:root[data-high="1"] .hero .big{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:52px}
+:root[data-high="1"] .hero .big small{-webkit-text-fill-color:var(--gold-hi)}
+:root[data-high="1"] .hero p{color:#cfc3a8}
+:root[data-high="1"] .btn,:root[data-high="1"] .btn.inv,:root[data-high="1"] .hero .btn.inv{background:var(--foil);background-size:160% 100%;color:#1a1206;font-weight:800;letter-spacing:.08em;border:0;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 8px 22px -10px rgba(217,181,106,.7);transition:background-position .4s}
+:root[data-high="1"] .btn:not(:disabled):hover{background-position:100% 0}
+:root[data-high="1"] .btn.ghost{background:transparent;color:var(--gold-hi);border:1px solid var(--hair);box-shadow:none}
+:root[data-high="1"] .btn.soft{background:rgba(217,181,106,.08);color:var(--gold-hi);border:1px solid var(--hair);box-shadow:none}
+:root[data-high="1"] .btn:disabled{opacity:.45;filter:saturate(.6)}
+:root[data-high="1"] .quick .ic,:root[data-high="1"] .quick .ic.vs,:root[data-high="1"] .setlink .ic{width:44px;height:48px;border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--foil);color:#1a1206;font-family:var(--font-head);font-weight:800;position:relative}
+:root[data-high="1"] .quick .ic[style]{background:var(--foil)!important;color:#1a1206!important}
+:root[data-high="1"] .quick .go,:root[data-high="1"] .setlink .go{color:var(--gold)}
+:root[data-high="1"] .tile .el{width:54px;height:60px;border-radius:4px;border:1px solid var(--gold);background:linear-gradient(160deg,#1c1910,#0b0b0d);box-shadow:inset 0 0 0 3px #0b0b0d,inset 0 0 0 4px rgba(217,181,106,.35)}
+:root[data-high="1"] .tile .el b{font-family:var(--font-head);font-size:22px;font-weight:800;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-high="1"] .tile .el small{color:var(--gold)}
+:root[data-high="1"] .tile .el::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:2px;border-radius:1px;background:var(--ac);opacity:.9}
+:root[data-high="1"] .tile .nm{color:var(--gold-hi);padding-right:62px}
+:root[data-high="1"] .tile .meter{background:#1d1b16;height:3px}
+:root[data-high="1"] .tile .meter i,:root[data-high="1"] .pbar i,:root[data-high="1"] .mini i,:root[data-high="1"] .bt-tbar i{background:var(--foil)}
+:root[data-high="1"] .pbar{background:#1d1b16;height:6px}
+:root[data-high="1"] .chip{background:transparent;border:1px solid var(--hair);color:var(--gold-hi)}
+:root[data-high="1"] .chip.ac{border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac)}
+:root[data-high="1"] .seg{background:#0a0b0e;border:1px solid var(--hair)}
+:root[data-high="1"] .seg button.on{background:var(--foil);color:#1a1206;box-shadow:none}
+:root[data-high="1"] .toggle{background:#1a1b20;border-color:var(--hair)}
+:root[data-high="1"] .toggle.on{background:var(--foil);border-color:var(--gold)}
+:root[data-high="1"] .toggle::after{background:#f3ecdc}
+:root[data-high="1"] .ox button{background:linear-gradient(180deg,#15161b,#0b0c0f);border:1px solid var(--hair);box-shadow:inset 0 0 0 3px #0b0c0f,inset 0 0 0 4px rgba(217,181,106,.22);font-size:30px}
+:root[data-high="1"] .ox button:hover{border-color:var(--gold)}
+:root[data-high="1"] .stmt .s.picked,:root[data-high="1"] .stmt.picking .s:hover{background:rgba(217,181,106,.16);box-shadow:inset 0 -2px 0 var(--gold)}
+:root[data-high="1"] .opt{background:linear-gradient(180deg,#14161a,#0d0e11);border:1px solid var(--hair)}
+:root[data-high="1"] .opt.right{border-color:var(--ok);background:var(--ok-soft)} :root[data-high="1"] .opt.bad{border-color:var(--ng);background:var(--ng-soft)}
+:root[data-high="1"] .verdict{border:1px solid currentColor;background:transparent;font-family:var(--font-head);font-size:17px;letter-spacing:.06em}
+:root[data-high="1"] .essence{border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(217,181,106,.10),transparent);border-radius:0}
+:root[data-high="1"] .essence::before{color:var(--gold);letter-spacing:.3em}
+:root[data-high="1"] .detail summary{color:var(--gold-hi);font-family:var(--font-head)}
+:root[data-high="1"] table.cmp th{background:rgba(217,181,106,.10);color:var(--gold-hi);font-family:var(--font-head)}
+:root[data-high="1"] .tabbar,:root[data-high="1"] .actbar{background:linear-gradient(180deg,#0b0c10,#000);border-top:0;box-shadow:0 -1px 0 rgba(217,181,106,.35)}
+:root[data-high="1"] .tabbar button{color:#6f6756}
+:root[data-high="1"] .tabbar button.on{color:var(--gold-hi);position:relative}
+:root[data-high="1"] .tabbar button.on::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:2px;background:var(--foil)}
+:root[data-high="1"] .tabbar button.on svg{filter:drop-shadow(0 0 6px rgba(217,181,106,.55))}
+:root[data-high="1"] .splash{background:radial-gradient(70% 50% at 50% 38%,#1c170c,#000)}
+:root[data-high="1"] .splash .sicon{box-shadow:0 0 0 1px #d9b56a,0 0 0 5px #000,0 0 0 6px rgba(217,181,106,.4),0 20px 60px rgba(217,181,106,.25)}
+:root[data-high="1"] .splash .lbar i{background:var(--foil)}
+:root[data-high="1"] .bt-code{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--font-head)}
+:root[data-high="1"] .bt-p{background:#121318;border:1px solid var(--line)}
+:root[data-high="1"] .bt-p.me{box-shadow:none;border-color:var(--gold)}
+:root[data-high="1"] .bt-ready b{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* ---- battle ---- */
 .bt-code{font-family:var(--font-head);font-weight:900;font-size:44px;letter-spacing:.18em;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}
 .bt-pubs{display:flex;flex-direction:column;gap:8px}
@@ -560,7 +634,7 @@ const CYCLES = {
   w: { short:[1,2,4,7,14], std:[1,3,7,14,30], long:[1,4,10,30,60] },
   o: { short:[3,7,14,30], std:[7,14,30,60], long:[14,30,60,120] },
 };
-const SET_DEFAULT = {srs:true, target:"all", wIv:"std", wCustom:[1,3,7,14,30], oIv:"std", oCustom:[7,14,30,60], graduate:false, high:false, skipOk:true, qn:10, ratio:"any", freqW:"normal", minLv:"all", noRepeat:true, cfChoices:4, locate:true, autoNext:false, diagram:"open", kwLinks:true, fontSize:"m", cap:50, wrong:"reset", wrongWhen:"tomorrow", part:"wrong", mix:0, order:"weak", kinds:{tf:true, cf:true}, theme:"auto"};
+const SET_DEFAULT = {srs:true, target:"all", wIv:"std", wCustom:[1,3,7,14,30], oIv:"std", oCustom:[7,14,30,60], graduate:false, high:false, skipOk:true, qn:10, ratio:"any", freqW:"normal", minLv:"all", noRepeat:true, cfChoices:4, locate:true, autoNext:false, diagram:"open", detailOpen:true, kwLinks:true, fontSize:"m", cap:50, wrong:"reset", wrongWhen:"tomorrow", part:"wrong", mix:0, order:"weak", kinds:{tf:true, cf:true}, theme:"auto"};
 function S_(){ return Object.assign({}, SET_DEFAULT, ST.set, {kinds: Object.assign({}, SET_DEFAULT.kinds, ST.set.kinds || {})}); }
 // 頻出度のしぼり込み（個人設定）。まぎらわしい語句4択は対象外。対戦ではこの関数を使わない（全員同じ条件）。
 const LV_RANK = {S:3, A:2, B:1, C:0}, LV_MIN = {all:0, B:1, A:2, S:3};
@@ -1036,6 +1110,7 @@ function viewSettings(page){
     html = head("解答・解説") + `<div class="card sect" style="gap:16px">
         ${toggleRow("tLocate", S.locate, "誤りの場所までタップして答える", "オフにすると、×を押すだけで答えになります（場所は問いません）")}
         ${toggleRow("tAuto", S.autoNext, "正解したら自動で次の問題へ", "正解のときは約1.4秒後に次へ進みます。間違えたときは止まります")}
+        ${toggleRow("tDetail", S.detailOpen, "「くわしい解説」を最初から開いておく", "オフにすると、たたんだ状態で表示します。タップすれば開きます")}
         ${setItem("解説の図解", "", segHTML("dgSeg", S.diagram, [["open","常に表示"],["fold","たたんでおく"]]))}
         ${toggleRow("tKw", S.kwLinks, "語句をタップして解説を開く（点線）", "オフにすると、解説の中の点線リンクを表示しません")}
       </div>`;
@@ -1087,7 +1162,7 @@ function viewSettings(page){
     $("#authForm").onsubmit = e => { e.preventDefault(); run("login"); };
     $("#doSignup").onclick = () => run("signup");
   }
-  tog("tHigh", "high"); tog("tSkipOk", "skipOk"); tog("tNoRep", "noRepeat"); tog("tLocate", "locate"); tog("tAuto", "autoNext"); tog("tKw", "kwLinks"); tog("tSrs", "srs"); tog("tGrad", "graduate");
+  tog("tHigh", "high"); tog("tSkipOk", "skipOk"); tog("tNoRep", "noRepeat"); tog("tLocate", "locate"); tog("tAuto", "autoNext"); tog("tKw", "kwLinks"); tog("tDetail", "detailOpen"); tog("tSrs", "srs"); tog("tGrad", "graduate");
   seg("qnSeg", "qn", true); seg("ratioSeg", "ratio"); seg("freqSeg", "freqW"); seg("lvSeg", "minLv"); seg("cfnSeg", "cfChoices", true); seg("dgSeg", "diagram"); seg("themeSeg", "theme"); seg("fsSeg", "fontSize");
   seg("tgSeg", "target"); seg("wIvSeg", "wIv"); seg("oIvSeg", "oIv"); seg("wrongSeg", "wrong"); seg("wwSeg", "wrongWhen"); seg("partSeg", "part"); seg("capSeg", "cap", true); seg("ordSeg", "order"); seg("mixSeg", "mix", true);
   if ($("#tKtf")) $("#tKtf").onclick = () => set("kinds", Object.assign({}, S.kinds, {tf: S.kinds.tf === false}));
@@ -1096,7 +1171,7 @@ function viewSettings(page){
   document.querySelectorAll("[data-ci]").forEach(inp => inp.onchange = () => { const k = inp.dataset.cy, c = cur(k); c[+inp.dataset.ci] = Math.max(0, Math.min(365, Math.round(+inp.value || 0))); set(k + "Custom", c); });
   document.querySelectorAll("[data-cadd]").forEach(b => b.onclick = () => { const k = b.dataset.cadd, c = cur(k); c.push(Math.min(365, (c[c.length-1] || 30) * 2)); set(k + "Custom", c); });
   document.querySelectorAll("[data-cdel]").forEach(b => b.onclick = () => { const k = b.dataset.cdel; set(k + "Custom", cur(k).slice(0, -1)); });
-  if ($("#setDefault")) $("#setDefault").onclick = () => { const keep = {}; ["high","skipOk","qn","ratio","freqW","minLv","noRepeat","cfChoices","locate","autoNext","diagram","kwLinks","fontSize","theme"].forEach(k => keep[k] = S[k]); ST.set = Object.assign({}, SET_DEFAULT, keep); save(); viewSettings(); };
+  if ($("#setDefault")) $("#setDefault").onclick = () => { const keep = {}; ["high","skipOk","qn","ratio","freqW","minLv","noRepeat","cfChoices","locate","autoNext","diagram","detailOpen","kwLinks","fontSize","theme"].forEach(k => keep[k] = S[k]); ST.set = Object.assign({}, SET_DEFAULT, keep); save(); viewSettings(); };
   if ($("#allDefault")) $("#allDefault").onclick = () => { ST.set = Object.assign({}, SET_DEFAULT); save(); applyTheme(); viewSettings(); };
   document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { const r = b.dataset.r;
     if (r === "armSched") RESET_ARMED = "sched"; else if (r === "armAll") RESET_ARMED = "all"; else if (r === "cancel") RESET_ARMED = "";
@@ -1209,7 +1284,7 @@ function revealTF(sel, result, fq){
     ${v.explain ? `<div class="explain">${lk(v.explain, c.term)}</div>` : ""}
     <div class="vp">狙われる視点：${esc(c.viewpoint)}</div>
     ${c.essence ? `<div class="essence">${lk(c.essence, c.term)}</div>` : ""}
-    ${c.detail ? `<details class="detail" open><summary>くわしい解説</summary><div>${lk(c.detail, c.term)}</div></details>` : ""}
+    ${c.detail ? `<details class="detail" ${S_().detailOpen ? "open" : ""}><summary>くわしい解説</summary><div>${lk(c.detail, c.term)}</div></details>` : ""}
     ${renderDiagrams(c.diagram, c.term)}
     <span class="kwhint">点線の語句をタップすると、その語句の解説が開きます。</span>
     ${c.sources?.length ? `<div class="src">過去問・黒本での出題：${c.sources.map(esc).join("、")}</div>` : ""}${c.ref ? `<div class="src">教科書：${esc(c.ref)}</div>` : ""}`;
