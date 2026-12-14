@@ -1333,6 +1333,13 @@ function refresh(){ applyTheme(); if (Q) return; const t = document.querySelecto
    全員に同じ問題。正しく答えた人のうち、いちばん速かった人がその問題の勝ち（1勝）。速さは各自の端末で「問題が出てから答えるまで」を測る（通信の速さに左右されない） */
 const BT = { myAns:{}, code:null, room:null, players:[], timer:0, listTimer:0, shown:-1, seenAt:0, answered:{}, last:"", newPub:true, myPick:null };
 const BT_LIMIT = { tf: 30, cf: 20 };
+/* 得点: 正解で1ポイント × 速さの倍率（各自の端末で測った「問題が出てから答えるまで」の秒数） */
+const BT_TIERS = { tf: [[5, 3], [10, 2], [20, 1.5], [Infinity, 1]], cf: [[3, 3], [6, 2], [12, 1.5], [Infinity, 1]] };
+function btMult(kind, ms){ for (const [sec, m] of BT_TIERS[kind === "cf" ? "cf" : "tf"]) if (ms <= sec * 1000) return m; return 1; }
+const btPts = (kind, a) => a && a.ok ? btMult(kind, a.ms) : 0;
+const btFmt = n => (Math.round(n * 10) / 10).toFixed(1);
+function btKindAt(i){ const x = BT.room && btItem(BT.room.questions[i]); return x ? x.kind : "tf"; }
+function btTierText(){ const f = k => BT_TIERS[k].map(([s, m], i) => (s === Infinity ? "それ以上" : (i ? "" : "") + s + "秒以内") + " ×" + m).join("・"); return `正誤：${f("tf")}<br>4択：${f("cf")}`; }
 const btName = () => (Sync.user && Sync.user.id) || "わたし";
 const btHost = () => BT.room && Sync.user && BT.room.host === Sync.user.uid;
 const btT = (...a) => sbRest(...a);
@@ -1368,7 +1375,7 @@ function viewBattle(){
       <div class="seg" id="btNewPub"><button data-v="1" class="${BT.newPub?"on":""}">公開の部屋</button><button data-v="0" class="${!BT.newPub?"on":""}">番号を知っている人だけ</button></div>
       <button class="btn" id="btCreate">部屋を立てる</button><div class="muted" id="btCMsg"></div>
       <h2 style="margin-top:6px">番号で入る</h2><div class="bt-in"><input id="btCode" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"><button class="btn" id="btJoin">入る</button></div><div class="muted" id="btJMsg"></div></div>
-    <p class="muted" style="margin:0">ルール：全員に同じ問題が同時に出ます。正しく答えた人のうち、いちばん速かった人がその問題の勝ち。正誤の問題は「×」なら誤りの場所までタップして正解です。1問に答えられるのは1回だけ（お手つきに注意）。速さは各自の端末で測るので、通信の速さには左右されません。</p>`;
+    <p class="muted" style="margin:0">ルール：全員に同じ問題が同時に出ます。正解すると1ポイント。速く答えるほど倍率がかかります（${btTierText().replace('<br>', '／')}）。合計ポイントが多い人の勝ち。正誤の問題は「×」なら誤りの場所までタップして正解です。1問に答えられるのは1回だけ（お手つきに注意）。速さは各自の端末で測るので、通信の速さには左右されません。</p>`;
   $("#btNewPub").onclick = e => { const v = e.target.closest("[data-v]"); if (!v) return; BT.newPub = v.dataset.v === "1"; viewBattle(); };
   $("#btCreate").onclick = btCreate;
   $("#btJoin").onclick = () => btJoin($("#btCode").value.trim());
@@ -1449,6 +1456,7 @@ function btLobby(){
     <div class="card sect" style="text-align:center"><span class="muted">${S.pub ? "「公開中の部屋」に出ています。番号でも入れます" : "この番号を知っている人だけが入れます"}</span><div class="bt-code">${esc(BT.code)}</div>
       <span class="eyebrow">参加している人</span><div class="bt-chips" id="btList" style="justify-content:center">${btPlayersHTML()}</div></div>
     <div class="card sect"><h2>何をする？</h2><p class="muted" style="margin:0">${btHost() ? "部屋主が決められます。変えるとすぐ全員に反映されます。" : "部屋主が決めます。"}</p><div class="sect" id="btSet">${btSettingsHTML(S, btHost())}</div></div>
+    <div class="card sect"><h2>ポイントの決まり</h2><p class="muted" style="margin:0">正解で1ポイント。答えるまでの速さで倍率がかかります。不正解・時間切れは0。<br>${btTierText()}</p></div>
     ${btHost() ? `<button class="btn" id="btStart">スタート（${BT.room.questions.length}問）</button>` : `<p class="muted" style="text-align:center;margin:0">部屋主がスタートするのを待っています…</p>`}
     <button class="btn ghost" id="btOut">部屋を出る</button>`;
   $("#btOut").onclick = btLeave;
@@ -1479,7 +1487,7 @@ function btShowQ(){
     <div class="bt-tbar"><i id="btTbar" style="width:100%"></i></div>
     <div id="btQ"><div class="bt-ready"><span class="muted">第${R.q_index + 1}問</span><b>READY</b></div></div>
     <div id="btRes" class="res"></div>
-    <div class="card sect"><span class="eyebrow">順位（最速正解の数）</span><div class="bt-board" id="btBoard"></div></div>`;
+    <div class="card sect"><span class="eyebrow">順位（合計ポイント）</span><div class="bt-board" id="btBoard"></div></div>`;
   $("#btQuit").onclick = btLeave;
   act(`<button class="btn ghost" disabled id="btAct">まもなく出題</button>`);
   if (!x) { $("#btQ").innerHTML = `<div class="card muted">この問題はこの版のアプリにありません（アプリを更新してください）。</div>`; btSubmit(false); return; }
@@ -1546,14 +1554,16 @@ function btWinner(qi){
   BT.players.forEach(p => { const a = (p.answers || {})[qi]; if (a && a.ok && (!w || a.ms < w.ms)) w = { p, ms: a.ms }; });
   return w;
 }
-function btWins(p){ const n = BT.room ? BT.room.questions.length : 0; let w = 0, t = 0; for (let i = 0; i < n; i++) { const x = btWinner(i); if (x && x.p.user_id === p.user_id) { w++; } const a = (p.answers || {})[i]; if (a && a.ok) t += a.ms; } return { w, t, ok: Object.values(p.answers || {}).filter(a => a.ok).length }; }
-function btRank(){ return BT.players.map(p => Object.assign({ p }, btWins(p))).sort((a, b) => b.w - a.w || b.ok - a.ok || a.t - b.t); }
+function btWins(p){ const n = BT.room ? BT.room.questions.length : 0; let pts = 0, t = 0, ok = 0, top = 0;
+  for (let i = 0; i < n; i++) { const a = (p.answers || {})[i]; if (a && a.ok) { pts += btPts(btKindAt(i), a); t += a.ms; ok++; } const x = btWinner(i); if (x && x.p.user_id === p.user_id) top++; }
+  return { pts, t, ok, top }; }
+function btRank(){ return BT.players.map(p => Object.assign({ p }, btWins(p))).sort((a, b) => b.pts - a.pts || b.ok - a.ok || a.t - b.t); }
 function btBoard(){
   const el = $("#btBoard"); if (!el || !BT.room) return;
   const qi = BT.room.q_index, rev = BT.room.state === "reveal";
   el.innerHTML = btRank().map((r, i) => { const a = (r.p.answers || {})[qi];
-    const st = !a ? `<span class="a">考え中…</span>` : rev ? `<span class="a ${a.ok ? "ok" : "ng"}">${a.ok ? "正解 " + (a.ms/1000).toFixed(2) + "秒" : "不正解"}</span>` : `<span class="a">回答済み</span>`;
-    return `<div class="bt-p ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i + 1}</span><span class="n">${esc(r.p.name)}</span>${st}<b>${r.w}</b></div>`; }).join("");
+    const st = !a ? `<span class="a">考え中…</span>` : rev ? `<span class="a ${a.ok ? "ok" : "ng"}">${a.ok ? `正解 ${(a.ms/1000).toFixed(2)}秒 ×${btMult(btKindAt(qi), a.ms)} → +${btFmt(btPts(btKindAt(qi), a))}` : "不正解 +0"}</span>` : `<span class="a">回答済み</span>`;
+    return `<div class="bt-p ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i + 1}</span><span class="n">${esc(r.p.name)}</span>${st}<b>${btFmt(r.pts)}</b></div>`; }).join("");
 }
 // 答え合わせ
 function btReveal(){
@@ -1574,7 +1584,7 @@ function btReveal(){
     body = `<div class="fix">答え：<b>${esc(x.q.answer)}</b></div>${x.g.point ? `<div class="explain">${esc(x.g.point)}</div>` : ""}`;
   }
   const mine = w && w.p.user_id === Sync.user.uid;
-  $("#btRes").innerHTML = `<div class="bt-win ${mine ? "me" : ""}">${w ? (mine ? "あなたが最速正解！" : `${esc(w.p.name)} が最速正解`) + `（${(w.ms/1000).toFixed(2)}秒）` : "だれも正解できませんでした"}</div>${body}`;
+  $("#btRes").innerHTML = `<div class="bt-win ${mine ? "me" : ""}">${w ? (mine ? "あなたが最速正解！" : `${esc(w.p.name)} が最速正解`) + `（${(w.ms/1000).toFixed(2)}秒・×${btMult(x ? x.kind : "tf", w.ms)}）` : "だれも正解できませんでした"}</div>${(() => { const me = BT.players.find(p => p.user_id === Sync.user.uid), a = me && (me.answers || {})[qi]; return a ? `<p class="muted" style="text-align:center;margin:0">あなた：${a.ok ? `正解 ${(a.ms/1000).toFixed(2)}秒 → 1 × ${btMult(x ? x.kind : "tf", a.ms)} = <b style="color:var(--ok)">+${btFmt(btPts(x ? x.kind : "tf", a))}ポイント</b>` : "不正解（+0）"}</p>` : ""; })()}${body}`;
   act(`<button class="btn ghost" disabled>まもなく次の問題…</button>`);
 }
 // 部屋主: 全員が答えたか時間切れ → 答え合わせ（5秒）→ 次の問題／終了
@@ -1597,8 +1607,8 @@ function btDone(){
   const rk = btRank();
   const n = BT.room.questions.length;
   $("#app").innerHTML = `<h1 style="font-size:22px">結果</h1>
-    <div class="card sect">${rk.map((r, i) => `<div class="bt-p big ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i === 0 && r.w ? "🏆" : i + 1}</span><span class="n">${esc(r.p.name)}</span><span class="a">${r.ok}/${n}問正解</span><b>${r.w}勝</b></div>`).join("")}
-      <p class="muted" style="margin:0">「勝」は最速で正解した問題の数。同じ数なら正解数、それも同じなら正解までの合計時間が短い方が上です。</p></div>
+    <div class="card sect">${rk.map((r, i) => `<div class="bt-p big ${r.p.user_id === Sync.user.uid ? "me" : ""}"><span class="r">${i === 0 && r.pts ? "🏆" : i + 1}</span><span class="n">${esc(r.p.name)}</span><span class="a">${r.ok}/${n}問正解・最速${r.top}回</span><b>${btFmt(r.pts)}pt</b></div>`).join("")}
+      <p class="muted" style="margin:0">正解1つにつき1ポイント×速さの倍率。<br>${btTierText()}<br>同じポイントなら正解数、それも同じなら正解までの合計時間が短い方が上です。</p></div>
     ${btHost() ? `<button class="btn" id="btAgain">同じメンバーでもう一回</button>` : `<p class="muted" style="text-align:center;margin:0">部屋主が「もう一回」を押すと、待合室に戻ります</p>`}
     <button class="btn ghost" id="btOut">部屋を出る</button>`;
   $("#btOut").onclick = btLeave;
